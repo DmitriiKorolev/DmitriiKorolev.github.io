@@ -1,0 +1,1825 @@
+/* ==========================================
+   PROJECTS PAGE STYLES
+   KoroleV Dmitriy Aleksandrovich AT00BT76-3015 WWW-suunnittelun perusteet
+========================================== */
+
+/* 1. КОНТЕЙНЕР СТРАНИЦЫ PROJECTS */
+.projects-page {
+  max-width: calc(100% - 320px - 4rem);
+  margin: 0 auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* 2. HERO СЕКЦИЯ ДЛЯ PROJECTS */
+.projects-hero {
+  background: none;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  padding-top: 80px;
+  padding-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00b8ff,
+    #0099ff,
+    #00b8ff,
+    transparent
+  );
+  box-shadow: 0 0 25px rgba(0, 184, 255, 0.6);
+}
+
+.cyber-header-content {
+  text-align: center;
+  margin-bottom: 50px;
+  z-index: 2;
+  position: relative;
+}
+
+.cyber-title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px rgba(0, 184, 255, 0.8), 0 0 30px rgba(0, 184, 255, 0.5),
+    0 0 45px rgba(0, 184, 255, 0.3);
+  position: relative;
+  display: inline-block;
+}
+
+.cyber-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00b8ff,
+    #0099ff,
+    #00b8ff,
+    transparent
+  );
+  border-radius: 2px;
+  box-shadow: 0 0 15px rgba(0, 184, 255, 0.5);
+}
+
+.cyber-subtitle {
+  font-size: 1.4rem;
+  color: #8be9fd;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(139, 233, 253, 0.3);
+}
+
+/* 3. ТЕРМИНАЛ */
+.terminal-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  z-index: 2;
+  position: relative;
+}
+
+.terminal-window {
+  background: rgba(10, 14, 20, 0.95);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #00b8ff;
+  box-shadow: 0 0 40px rgba(0, 184, 255, 0.5), 0 10px 60px rgba(0, 0, 0, 0.9),
+    inset 0 0 30px rgba(0, 184, 255, 0.15);
+  backdrop-filter: blur(10px);
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+  transition: all 0.3s ease;
+}
+
+.terminal-window:hover {
+  box-shadow: 0 0 50px rgba(0, 184, 255, 0.7), 0 15px 70px rgba(0, 0, 0, 1),
+    inset 0 0 40px rgba(0, 184, 255, 0.2);
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-5px);
+  border-color: #00d9ff;
+}
+
+/* TERMINAL HEADER */
+.terminal-header {
+  background: linear-gradient(90deg, #0a0e14, #0c1628);
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #00b8ff;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 10px;
+  margin-right: 20px;
+}
+
+.terminal-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.terminal-dot.red {
+  background: #ff5f56;
+  box-shadow: 0 0 8px rgba(255, 95, 86, 0.7);
+}
+
+.terminal-dot.yellow {
+  background: #ffbd2e;
+  box-shadow: 0 0 8px rgba(255, 189, 46, 0.7);
+}
+
+.terminal-dot.green {
+  background: #27ca3f;
+  box-shadow: 0 0 8px rgba(39, 202, 63, 0.7);
+}
+
+.terminal-dot:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 15px currentColor;
+}
+
+.terminal-title {
+  color: #00b8ff;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  flex-grow: 1;
+  text-shadow: 0 0 15px rgba(0, 184, 255, 0.5);
+}
+
+/* TERMINAL BODY */
+.terminal-body {
+  padding: 35px 30px;
+  font-family: "Courier New", monospace;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  min-height: 220px;
+  background: rgba(5, 9, 15, 0.95);
+  position: relative;
+  color: #b5e2ff;
+}
+
+.terminal-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 184, 255, 0.05) 0px,
+    rgba(0, 184, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+.terminal-line {
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terminal-prompt {
+  color: #00d9ff;
+  font-weight: bold;
+  min-width: 20px;
+  text-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+}
+
+.terminal-output {
+  color: #b5e2ff;
+}
+
+.terminal-output.success {
+  color: #00ff9d;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(0, 255, 157, 0.4);
+}
+
+.command {
+  color: #00d9ff;
+  background: rgba(0, 217, 255, 0.1);
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  text-shadow: 0 0 5px rgba(0, 217, 255, 0.3);
+}
+
+.blinking-cursor {
+  color: #00d9ff;
+  font-weight: bold;
+  animation: blink 1s infinite;
+  margin-left: 2px;
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.7);
+}
+
+.blinking {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(0, 184, 255, 0.5);
+  }
+  50% {
+    opacity: 0.8;
+    text-shadow: 0 0 20px rgba(0, 184, 255, 0.8);
+  }
+}
+
+/* GRID BACKGROUND EFFECT */
+.projects-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(
+      rgba(0, 184, 255, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(0, 184, 255, 0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ДОПОЛНИТЕЛЬНЫЕ НЕОНОВЫЕ ЭФФЕКТЫ */
+.terminal-container::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    #00b8ff,
+    #0099ff,
+    #0088ff,
+    #0099ff,
+    #00b8ff
+  );
+  border-radius: 14px;
+  z-index: -1;
+  filter: blur(15px);
+  opacity: 0.4;
+  animation: neon-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes neon-glow {
+  0% {
+    opacity: 0.3;
+    filter: blur(15px);
+  }
+  100% {
+    opacity: 0.6;
+    filter: blur(20px);
+  }
+}
+
+/* 4. КАТЕГОРИИ КАК ПОРТАЛЫ */
+.category-portals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 4rem 0;
+  padding: 2rem 0;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.portal {
+  text-align: center;
+  padding: 2rem;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal:hover {
+  transform: translateY(-10px);
+}
+
+.portal-ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.portal-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  filter: blur(20px);
+  z-index: 1;
+  opacity: 0.3;
+  transition: all 0.3s;
+}
+
+.portal:hover .portal-glow {
+  opacity: 0.6;
+  filter: blur(25px);
+}
+
+.portal h3 {
+  color: var(--text-primary);
+  margin: 0.5rem 0;
+  font-size: 1.4rem;
+}
+
+.portal-count {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Python Portal */
+.python-portal {
+  background: rgba(0, 217, 255, 0.05);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+.python-portal .portal-ring {
+  background: rgba(0, 217, 255, 0.1);
+  border: 3px solid var(--accent-cyber);
+  color: var(--accent-cyber);
+  box-shadow: 0 0 25px rgba(0, 217, 255, 0.4);
+}
+
+.python-portal .portal-glow {
+  background: var(--accent-cyber);
+}
+
+/* Web Portal */
+.web-portal {
+  background: rgba(157, 0, 255, 0.05);
+  border: 1px solid rgba(157, 0, 255, 0.2);
+}
+
+.web-portal .portal-ring {
+  background: rgba(157, 0, 255, 0.1);
+  border: 3px solid var(--accent-purple);
+  color: var(--accent-purple);
+  box-shadow: 0 0 25px rgba(157, 0, 255, 0.4);
+}
+
+.web-portal .portal-glow {
+  background: var(--accent-purple);
+}
+
+/* Future Portal */
+.future-portal {
+  background: rgba(255, 94, 0, 0.05);
+  border: 1px solid rgba(255, 94, 0, 0.2);
+}
+
+.future-portal .portal-ring {
+  background: rgba(255, 94, 0, 0.1);
+  border: 3px solid var(--neon-orange);
+  color: var(--neon-orange);
+  box-shadow: 0 0 25px rgba(255, 94, 0, 0.4);
+}
+
+.future-portal .portal-glow {
+  background: var(--neon-orange);
+}
+
+/* 5. РАЗДЕЛЫ ПРОЕКТОВ */
+.projects-section {
+  margin-bottom: 5rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--glass-border);
+}
+
+.section-header h2 {
+  color: var(--accent-cyber);
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.section-header h2 i {
+  color: var(--accent-purple);
+  font-size: 2rem;
+}
+
+.section-description {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 6. КАРТОЧКИ ПРОЕКТОВ */
+.project-card {
+  background: rgba(20, 20, 20, 0.7);
+  border-radius: 15px;
+  margin-bottom: 3rem;
+  overflow: hidden;
+  border: 1px solid;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Hologram Effect */
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 70%
+  );
+  animation: hologramMove 8s infinite linear;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes hologramMove {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Card Headers */
+.project-card-header {
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.project-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.project-title-wrapper {
+  flex: 1;
+}
+
+.project-title {
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+  font-size: 1.8rem;
+}
+
+.project-status {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-badge.completed {
+  background: rgba(0, 255, 0, 0.1);
+  color: #00ff00;
+  border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.status-badge.live {
+  background: rgba(0, 217, 255, 0.1);
+  color: var(--accent-cyber);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+}
+
+.status-badge.planning {
+  background: rgba(157, 0, 255, 0.1);
+  color: var(--accent-purple);
+  border: 1px solid rgba(157, 0, 255, 0.3);
+}
+
+.project-date {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Python Project Styling */
+.python-project {
+  border-color: rgba(0, 217, 255, 0.3);
+}
+
+.python-project .project-icon {
+  background: rgba(0, 217, 255, 0.1);
+  border: 2px solid var(--accent-cyber);
+  color: var(--accent-cyber);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+.python-project:hover {
+  border-color: var(--accent-cyber);
+  box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2),
+    0 0 60px rgba(0, 217, 255, 0.1);
+}
+
+/* Web Project Styling */
+.web-project {
+  border-color: rgba(157, 0, 255, 0.3);
+}
+
+.web-project .project-icon {
+  background: rgba(157, 0, 255, 0.1);
+  border: 2px solid var(--accent-purple);
+  color: var(--accent-purple);
+  box-shadow: 0 0 20px rgba(157, 0, 255, 0.3);
+}
+
+.web-project:hover {
+  border-color: var(--accent-purple);
+  box-shadow: 0 20px 40px rgba(157, 0, 255, 0.2),
+    0 0 60px rgba(157, 0, 255, 0.1);
+}
+
+/* 7. ГАЛЕРЕЯ ПРОЕКТОВ */
+.project-gallery {
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.main-screenshot {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-screenshot {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.main-screenshot:hover .project-screenshot {
+  transform: scale(1.02);
+}
+
+.screenshot-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.main-screenshot:hover .screenshot-overlay {
+  opacity: 1;
+}
+
+.view-fullscreen {
+  background: rgba(0, 217, 255, 0.8);
+  border: none;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.view-fullscreen:hover {
+  background: var(--accent-cyber);
+  transform: scale(1.1);
+}
+
+.screenshot-thumbnails {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.thumbnail {
+  width: 100px;
+  height: 80px;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  opacity: 0.6;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+  opacity: 1;
+  border-color: var(--accent-cyber);
+  transform: translateY(-3px);
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Device Previews */
+.device-previews {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.device {
+  position: relative;
+  width: 150px;
+  text-align: center;
+}
+
+.device img {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+}
+
+.device:hover img {
+  border-color: var(--accent-purple);
+  transform: translateY(-5px);
+}
+
+.device-label {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* 8. LEARNING GALLERY */
+.learning-gallery {
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.learning-gallery h4 {
+  color: var(--accent-cyber);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.exercise-item {
+  text-align: center;
+}
+
+.exercise-preview {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+  border: 2px solid rgba(157, 0, 255, 0.2);
+  transition: all 0.3s;
+}
+
+.exercise-preview:hover {
+  border-color: var(--accent-purple);
+  transform: translateY(-5px);
+}
+
+.exercise-preview img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.exercise-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.exercise-preview:hover .exercise-overlay {
+  opacity: 1;
+}
+
+.exercise-title {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  background: rgba(157, 0, 255, 0.8);
+  border-radius: 5px;
+}
+
+.exercise-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* 9. КОНТЕНТ КАРТОЧКИ ПРОЕКТА */
+.project-card-content {
+  padding: 2rem;
+}
+
+.project-description {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.project-features {
+  margin-bottom: 2rem;
+}
+
+.project-features h4 {
+  color: var(--accent-cyber);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.features-list li {
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.features-list i {
+  color: var(--accent-purple);
+}
+
+.project-tech-stack {
+  margin-bottom: 2rem;
+}
+
+.project-tech-stack h4 {
+  color: var(--accent-cyber);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.tech-tag {
+  padding: 0.4rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.tech-tag:hover {
+  background: rgba(0, 217, 255, 0.2);
+  border-color: var(--accent-cyber);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 217, 255, 0.2);
+}
+
+/* 10. ССЫЛКИ ПРОЕКТОВ */
+.project-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.project-link {
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: all 0.3s;
+}
+
+.github-link {
+  background: rgba(0, 217, 255, 0.1);
+  color: var(--accent-cyber);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+}
+
+.github-link:hover {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 217, 255, 0.3);
+}
+
+.demo-link {
+  background: rgba(157, 0, 255, 0.1);
+  color: var(--accent-purple);
+  border: 1px solid rgba(157, 0, 255, 0.3);
+}
+
+.demo-link:hover {
+  background: var(--accent-purple);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(157, 0, 255, 0.3);
+}
+
+.details-link {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.details-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+/* 11. FUTURE SECTION & ROADMAP */
+.future-section {
+  background: rgba(10, 10, 10, 0.5);
+  padding: 3rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 94, 0, 0.2);
+  margin-top: 4rem;
+}
+
+.roadmap-timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.roadmap-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--neon-orange) 10%,
+    var(--neon-orange) 90%,
+    transparent 100%
+  );
+}
+
+.timeline-item {
+  display: flex;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.timeline-marker {
+  width: 100px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.marker-label {
+  width: 40px;
+  height: 40px;
+  background: var(--neon-orange);
+  color: var(--bg-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 0 15px rgba(255, 94, 0, 0.5);
+}
+
+.timeline-content {
+  flex: 1;
+  background: rgba(30, 30, 30, 0.5);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 94, 0, 0.2);
+}
+
+.timeline-title {
+  color: var(--text-primary);
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+}
+
+.timeline-desc {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.timeline-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.progress-container {
+  margin-top: 1.5rem;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.progress-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.progress-percent {
+  color: var(--neon-orange);
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--neon-orange),
+    var(--neon-orange-glow)
+  );
+  border-radius: 5px;
+  position: relative;
+  transition: width 1s ease;
+}
+
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* 12. МОДАЛЬНОЕ ОКНО ДЛЯ ИЗОБРАЖЕНИЙ */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  background: rgba(20, 20, 20, 0.95);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--accent-cyber);
+  box-shadow: 0 0 50px rgba(0, 217, 255, 0.5);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s;
+}
+
+.modal-close:hover {
+  background: var(--accent-cyber);
+  transform: rotate(90deg);
+}
+
+.modal-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.modal-caption {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--text-primary);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* 13. СПЕЦИФИЧНЫЕ СТИЛИ ДЛЯ КОНКРЕТНЫХ ПРОЕКТОВ */
+
+/* Telegram Bot Specific Styles */
+.telegram-bot-card {
+  width: 85%;
+  margin: 0 auto 2rem;
+  border-width: 1px;
+  border-color: rgba(0, 217, 255, 0.2);
+  background: rgba(10, 20, 30, 0.7);
+}
+
+.telegram-bot-card .project-screenshot {
+  height: 300px;
+}
+
+.telegram-bot-card .project-card-header {
+  padding: 1.2rem 1.5rem;
+  background: rgba(0, 217, 255, 0.05);
+}
+
+.telegram-bot-card .status-badge.development {
+  background: rgba(255, 165, 0, 0.1);
+  color: #ffa500;
+  border-color: rgba(255, 165, 0, 0.3);
+}
+
+.telegram-bot-card .project-status {
+  flex-wrap: nowrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.telegram-bot-card .project-title-wrapper {
+  min-width: 0;
+}
+
+.telegram-bot-card .project-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+}
+
+/* Forex Indicator Prototype */
+.forex-indicator-card {
+  width: 90%;
+  margin: 0 auto 2.5rem;
+  border-color: rgba(0, 255, 100, 0.3);
+  background: rgba(10, 30, 20, 0.7);
+}
+
+.forex-indicator-card .project-card-header {
+  padding: 1.5rem;
+  background: rgba(0, 255, 100, 0.05);
+}
+
+.forex-indicator-card .project-icon {
+  border-color: #00ff64;
+  color: #00ff64;
+  box-shadow: 0 0 20px rgba(0, 255, 100, 0.3);
+}
+
+.forex-indicator-card .status-badge.completed {
+  background: rgba(0, 255, 100, 0.1);
+  color: #00ff64;
+  border-color: rgba(0, 255, 100, 0.3);
+}
+
+.forex-indicator-card .project-screenshot {
+  height: 350px;
+}
+
+/* Portfolio Website Card */
+.portfolio-website-card {
+  width: 95%;
+  margin: 0 auto 3rem;
+  border-color: rgba(157, 0, 255, 0.3);
+  background: rgba(20, 10, 30, 0.7);
+  box-shadow: 0 15px 35px rgba(157, 0, 255, 0.2);
+}
+
+.portfolio-website-card .project-card-header {
+  padding: 1.8rem;
+  background: rgba(157, 0, 255, 0.05);
+  border-bottom: 2px solid rgba(157, 0, 255, 0.2);
+}
+
+.portfolio-website-card .project-icon {
+  border-color: #9d00ff;
+  color: #9d00ff;
+  box-shadow: 0 0 25px rgba(157, 0, 255, 0.4);
+}
+
+.portfolio-website-card .status-badge.live {
+  background: rgba(157, 0, 255, 0.1);
+  color: #9d00ff;
+  border-color: rgba(157, 0, 255, 0.3);
+}
+
+.portfolio-website-card .project-screenshot {
+  height: 320px;
+}
+
+/* Device previews для портфолио */
+.portfolio-website-card .device-previews {
+  margin-top: 1.5rem;
+}
+
+.portfolio-website-card .device {
+  width: 130px;
+}
+
+.portfolio-website-card .device img {
+  border-color: rgba(157, 0, 255, 0.3);
+}
+
+/* University Web Development Exercises */
+.university-exercises-card {
+  width: 88%;
+  margin: 0 auto 2.5rem;
+  border-color: rgba(255, 200, 0, 0.3);
+  background: rgba(30, 25, 10, 0.7);
+}
+
+.university-exercises-card .project-card-header {
+  padding: 1.4rem;
+  background: rgba(255, 200, 0, 0.05);
+}
+
+.university-exercises-card .project-icon {
+  border-color: #ffc800;
+  color: #ffc800;
+  box-shadow: 0 0 20px rgba(255, 200, 0, 0.3);
+}
+
+.university-exercises-card .status-badge.completed {
+  background: rgba(255, 200, 0, 0.1);
+  color: #ffc800;
+  border-color: rgba(255, 200, 0, 0.3);
+}
+
+/* Learning Gallery для учебных упражнений */
+.university-exercises-card .learning-gallery {
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.university-exercises-card .exercise-preview {
+  border-color: rgba(255, 200, 0, 0.2);
+}
+
+.university-exercises-card .exercise-preview:hover {
+  border-color: #ffc800;
+}
+
+.university-exercises-card .exercise-title {
+  background: rgba(255, 200, 0, 0.8);
+}
+
+.forex-indicator-card .project-title-wrapper,
+.portfolio-website-card .project-title-wrapper,
+.university-exercises-card .project-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.forex-indicator-card .project-title,
+.portfolio-website-card .project-title,
+.university-exercises-card .project-title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+.forex-indicator-card .project-status,
+.portfolio-website-card .project-status,
+.university-exercises-card .project-status {
+  flex-wrap: nowrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-top: 0;
+}
+
+/* ==========================================
+   АДАПТИВНОСТЬ ДЛЯ PROJECTS PAGE
+========================================== */
+
+/* Для диапазона 1033px - 1200px */
+@media (min-width: 1033px) and (max-width: 1200px) {
+  /* Projects Page Titles */
+  .cyber-title {
+    font-size: 3.8rem;
+  }
+
+  .cyber-subtitle {
+    font-size: 1.2rem;
+    max-width: 450px;
+  }
+
+  .projects-page {
+    max-width: calc(100% - 280px - 2rem);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Terminal text */
+  .terminal-body {
+    font-size: 1rem;
+    padding: 25px 20px;
+  }
+
+  /* Portal titles */
+  .portal h3 {
+    font-size: 1.3rem;
+  }
+
+  .category-portals {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .portal-ring {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+  }
+
+  .cyber-title {
+    font-size: 3.5rem;
+  }
+
+  .terminal-container {
+    max-width: 800px;
+  }
+}
+
+/* Для диапазона 1201px - 1540px */
+@media (min-width: 1201px) and (max-width: 1540px) {
+  /* Projects Page Titles */
+  .cyber-title {
+    font-size: 4rem;
+  }
+
+  .cyber-subtitle {
+    font-size: 1.3rem;
+    max-width: 500px;
+  }
+
+  .projects-page {
+    max-width: calc(100% - 320px - 3rem);
+  }
+}
+
+/* Медиа-запрос для планшетов и мобильных (≤ 1024px) */
+@media (max-width: 1024px) {
+  .projects-page {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+
+  .category-portals {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .portal {
+    padding: 1.5rem;
+  }
+
+  .portal-ring {
+    width: 70px;
+    height: 70px;
+    font-size: 1.8rem;
+  }
+
+  .portal h3 {
+    font-size: 1.3rem;
+  }
+
+  .roadmap-timeline::before {
+    left: 25px;
+  }
+
+  .timeline-marker {
+    width: 50px;
+  }
+
+  .timeline-content {
+    padding: 1.2rem;
+  }
+
+  .timeline-title {
+    font-size: 1.3rem;
+  }
+}
+
+/* Планшеты (≤ 768px) */
+@media (max-width: 768px) {
+  .cyber-title {
+    font-size: 2.5rem;
+  }
+
+  .cyber-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .project-card-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .project-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+
+  .project-title {
+    font-size: 1.5rem;
+  }
+
+  .project-status {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .status-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .device-previews {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .device {
+    width: 180px;
+  }
+
+  .device-label {
+    font-size: 0.85rem;
+  }
+
+  .exercises-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+
+  .exercise-preview img {
+    height: 130px;
+  }
+
+  .project-links {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .project-link {
+    justify-content: center;
+    padding: 0.7rem 1rem;
+  }
+
+  .roadmap-timeline::before {
+    display: none;
+  }
+
+  .timeline-item {
+    flex-direction: column;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-marker {
+    margin-bottom: 0.8rem;
+  }
+
+  .marker-label {
+    width: 35px;
+    height: 35px;
+    font-size: 0.8rem;
+  }
+
+  /* Специальные карточки проектов */
+  .telegram-bot-card,
+  .forex-indicator-card,
+  .portfolio-website-card,
+  .university-exercises-card {
+    width: 95%;
+    margin: 0 auto 1.5rem;
+  }
+
+  .telegram-bot-card .project-screenshot,
+  .forex-indicator-card .project-screenshot,
+  .portfolio-website-card .project-screenshot {
+    height: 220px;
+  }
+
+  /* Терминал */
+  .projects-hero {
+    min-height: 75vh;
+    padding: 30px 15px;
+  }
+
+  .terminal-container {
+    max-width: 95%;
+  }
+
+  .terminal-body {
+    padding: 25px 20px;
+    font-size: 1rem;
+    min-height: 180px;
+  }
+
+  .cyber-title::after {
+    width: 150px;
+  }
+
+  .terminal-container::before {
+    filter: blur(10px);
+  }
+}
+
+/* ≤ 600px: Маленькие мобильные */
+@media (max-width: 600px) {
+  .cyber-title {
+    font-size: 2.2rem;
+  }
+
+  .cyber-subtitle {
+    font-size: 1rem;
+  }
+
+  .terminal-body {
+    padding: 20px;
+    font-size: 0.95rem;
+  }
+
+  .exercises-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-preview img {
+    height: 150px;
+  }
+
+  .screenshot-thumbnails {
+    gap: 0.8rem;
+  }
+
+  .thumbnail {
+    width: 70px;
+    height: 55px;
+  }
+
+  .tech-tags {
+    gap: 0.5rem;
+  }
+
+  .tech-tag {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Мобильные телефоны (≤ 480px) */
+@media (max-width: 480px) {
+  .cyber-title {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+
+  .cyber-title::after {
+    width: 120px;
+  }
+
+  .terminal-window {
+    margin: 0 0.8rem;
+    border-width: 1.5px;
+  }
+
+  .terminal-header {
+    padding: 12px 15px;
+  }
+
+  .terminal-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .project-screenshot {
+    height: 200px;
+  }
+
+  .main-screenshot {
+    border-width: 1px;
+  }
+
+  .thumbnail {
+    width: 60px;
+    height: 50px;
+  }
+
+  .device {
+    width: 150px;
+  }
+
+  .future-section {
+    padding: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .timeline-content {
+    padding: 1rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.95rem;
+  }
+
+  .progress-bar {
+    height: 8px;
+  }
+
+  /* Проектные карточки */
+  .project-card-content {
+    padding: 1.5rem;
+  }
+
+  .project-description {
+    font-size: 1rem;
+  }
+
+  .features-list li {
+    font-size: 0.95rem;
+  }
+}
+
+/* ≤ 360px: Очень маленькие экраны */
+@media (max-width: 360px) {
+  .cyber-title {
+    font-size: 1.7rem;
+  }
+
+  .portal-ring {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+
+  .project-screenshot {
+    height: 180px;
+  }
+
+  .thumbnail {
+    width: 50px;
+    height: 40px;
+  }
+
+  .tech-tag {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .project-link {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================
+   СПЕЦИФИЧНЫЕ АНИМАЦИИ ДЛЯ PROJECTS
+========================================== */
+
+/* Анимация появления карточек проектов */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-card {
+  animation: slideUpFade 0.6s ease-out;
+}
+
+/* Задержки для последовательного появления */
+.project-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.project-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.project-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.project-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+/* Анимация для порталов */
+.portal {
+  animation: slideUpFade 0.5s ease-out;
+}
+
+.portal:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.portal:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.portal:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Анимация для элементов timeline */
+.timeline-item {
+  animation: slideUpFade 0.5s ease-out;
+}
+
+.timeline-item:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.timeline-item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.timeline-item:nth-child(3) {
+  animation-delay: 0.3s;
+}

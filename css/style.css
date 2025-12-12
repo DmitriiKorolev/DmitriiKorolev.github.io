@@ -1,0 +1,748 @@
+/* ==========================================================================
+  KoroleV Dmitriy Aleksandrovich AT00BT76-3015 WWW-suunnittelun perusteet
+=========================================================================== */
+
+/* 1. ЦВЕТА И ПЕРЕМЕННЫЕ */
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --accent-cyber: #00d9ff;
+  --accent-purple: #9d00ff;
+  --neon-orange: #ff5e00;
+  --neon-orange-glow: #ff3300;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --icon-size: 1.5rem;
+}
+
+/* 2. БАЗОВЫЕ СТИЛИ */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.7)),
+    url("../images/enzo-tommasi-jhVQvTyXDMk-unsplash.jpg"),
+    linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  box-sizing: border-box;
+  position: relative;
+  transition: padding-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Класс для открытого сайдбара на десктопе */
+body.sidebar-open {
+  padding-right: 320px;
+}
+
+/* 3. НАВИГАЦИЯ */
+nav {
+  background-image: url(../images/wwww46-d2782ba17fe0.avif);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  height: 80px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  max-width: 100%;
+  margin: 0 auto;
+  height: 100%;
+  transition: max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Логотип */
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.logo-icon {
+  font-family: "Press Start 2P", cursive;
+  font-size: 1.8rem;
+  color: var(--accent-cyber);
+  background: rgba(0, 217, 255, 0.1);
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid var(--accent-cyber);
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+  transition: all 0.3s;
+}
+
+.logo-icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 217, 255, 0.5);
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+.logo:active .logo-icon {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.7);
+}
+
+/* Меню навигации */
+.nav-right ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-right a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  transition: all 0.3s;
+  position: relative;
+  font-size: 1rem;
+}
+
+.nav-right a:hover {
+  background: rgba(0, 217, 255, 0.1);
+  color: var(--accent-cyber);
+}
+
+.nav-right a.active {
+  background: rgba(157, 0, 255, 0.15);
+  color: var(--accent-purple);
+  border: 1px solid rgba(157, 0, 255, 0.3);
+}
+
+.nav-right a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--accent-cyber);
+  transition: width 0.3s;
+}
+
+.nav-right a:hover::after {
+  width: 70%;
+}
+
+/* 4. ПРАВЫЙ САЙДБАР */
+.sidebar-right {
+  position: fixed;
+  right: 0;
+  top: 80px;
+  bottom: 0;
+  width: 320px;
+  background-image: url(../images/dsf587887543-33e4fb11107d.avif);
+  backdrop-filter: blur(12px);
+  border-left: 1px solid var(--glass-border);
+  padding: 2rem 1.8rem;
+  z-index: 800;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.6);
+  box-sizing: border-box;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Состояния открытого сайдбара */
+.sidebar-right.open,
+.sidebar-right.active {
+  transform: translateX(0);
+}
+
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  height: 100%;
+}
+
+/* Заголовок сайдбара */
+.sidebar-header h3 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1.2rem;
+  border: 2px solid var(--accent-purple);
+  border-radius: 8px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9),
+    0 0 16px rgba(255, 255, 255, 0.7), 0 0 24px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(157, 0, 255, 0.3),
+    inset 0 0 10px rgba(157, 0, 255, 0.1);
+  animation: purpleBorderPulse 3s infinite alternate;
+}
+
+@keyframes purpleBorderPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(157, 0, 255, 0.3),
+      inset 0 0 10px rgba(157, 0, 255, 0.1);
+    border-color: rgba(157, 0, 255, 0.7);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.9),
+      0 0 16px rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(157, 0, 255, 0.5), 0 0 25px rgba(157, 0, 255, 0.2),
+      inset 0 0 15px rgba(157, 0, 255, 0.2);
+    border-color: var(--accent-purple);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 1),
+      0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.8);
+  }
+}
+
+.sidebar-header i {
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.9),
+    0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+/* Секции сайдбара */
+.sidebar-section {
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sidebar-section h4 {
+  color: var(--accent-cyber);
+  font-size: 1rem;
+  margin: 1.2rem 0 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Элементы контактов */
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  margin-bottom: 0.8rem;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+  word-break: break-word;
+}
+
+.contact-link:hover {
+  background: rgba(0, 217, 255, 0.1);
+  color: var(--accent-cyber);
+  border-color: var(--accent-cyber);
+  transform: translateX(5px);
+}
+
+.contact-link i {
+  color: var(--accent-cyber);
+  width: 20px;
+  text-align: center;
+}
+
+/* Социальные ссылки */
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+
+.social-links a:hover {
+  background: rgba(0, 217, 255, 0.1);
+  color: var(--accent-cyber);
+  border-color: var(--accent-cyber);
+  transform: translateX(5px);
+}
+
+/* Навыки */
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.skill-tag {
+  background: rgba(157, 0, 255, 0.02);
+  color: #ffffff;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(157, 0, 255, 0.7);
+  text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 30px #ffffff,
+    0 0 40px rgba(255, 255, 255, 0.5);
+  transition: all 0.3s;
+}
+
+.skill-tag:hover {
+  background: rgba(157, 0, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(157, 0, 255, 0.5), 0 0 25px rgba(157, 0, 255, 0.3),
+    inset 0 0 15px rgba(157, 0, 255, 0.3);
+  border-color: var(--accent-purple);
+}
+
+/* Кнопка сайдбара */
+.sidebar-button {
+  display: block;
+  width: 175px;
+  text-align: center;
+  padding: 0.2rem 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 20px;
+  font-size: 0.65rem;
+}
+
+.sidebar-button i {
+  margin-right: 0.5rem;
+}
+
+/* 5. КНОПКА-ПОЛОСКА ДЛЯ САЙДБАРА */
+.sidebar-handle {
+  display: none;
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 80px;
+  background: var(--accent-purple);
+  border: none;
+  border-radius: 8px 0 0 8px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-handle:hover {
+  background: var(--accent-cyber);
+  width: 35px;
+}
+
+/* 6. ОБЩАЯ HERO СЕКЦИЯ */
+.hero {
+  text-align: center;
+  padding: 4rem 2rem 6rem;
+  position: relative;
+  overflow: hidden;
+  max-width: calc(100% - 4rem);
+  margin: 0 auto;
+  box-sizing: border-box;
+  transition: max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.sidebar-open .hero {
+  max-width: calc(100% - 320px - 4rem);
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, var(--accent-cyber), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 18px rgba(0, 217, 255, 0.5), 0 0 28px rgba(157, 0, 255, 0.4),
+    0 0 38px rgba(157, 0, 255, 0.3);
+}
+
+.hero p {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* 7. ПИКСЕЛЬНАЯ КНОПКА (общая для всех страниц) */
+.pixel-button {
+  font-family: "Press Start 2P", cursive;
+  display: inline-block;
+  padding: 1.2rem 2.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--accent-cyber),
+    var(--accent-purple)
+  );
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.4), 0 0 40px rgba(157, 0, 255, 0.2),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.pixel-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.6), 0 0 60px rgba(157, 0, 255, 0.3),
+    inset 0 0 30px rgba(255, 255, 255, 0.2);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* 8. ОБЩИЕ АНИМАЦИИ */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 9. ФУТЕР */
+footer {
+  background: linear-gradient(rgba(10, 10, 10, 0.5), rgba(10, 10, 10, 0.5)),
+    url("../images/wwww46-d2782ba17fe0.avif") center/cover;
+  text-align: center;
+  padding: 0.7rem 1rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(0, 217, 255, 0.2);
+  height: 80px;
+  width: 100vw;
+  margin-right: 0;
+  box-sizing: border-box;
+  z-index: 700;
+  position: relative;
+  transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.sidebar-open footer {
+  margin-right: 320px;
+}
+
+footer p:first-child {
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+  line-height: 1.2;
+}
+
+footer p:first-child span {
+  color: var(--accent-cyber);
+  text-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+  font-weight: 600;
+}
+
+footer p:last-child {
+  font-size: 0.8rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* 10. СКРЫТАЯ СЕКЦИЯ КОНТАКТОВ */
+.contact {
+  display: none;
+}
+
+/* ==========================================
+   ОБЩАЯ АДАПТИВНОСТЬ (для всех страниц)
+========================================== */
+
+/* Для диапазона 1033px - 1200px */
+@media (min-width: 1033px) and (max-width: 1200px) {
+  .sidebar-right {
+    width: 280px;
+  }
+
+  body.sidebar-open {
+    padding-right: 280px;
+  }
+
+  body.sidebar-open .hero {
+    max-width: calc(100% - 280px - 4rem);
+  }
+
+  body.sidebar-open footer {
+    margin-right: 280px;
+  }
+
+  .sidebar-handle {
+    display: none !important;
+  }
+}
+
+/* Для диапазона 1201px - 1540px */
+@media (min-width: 1201px) and (max-width: 1540px) {
+  .sidebar-right {
+    width: 320px;
+  }
+
+  .sidebar-handle {
+    display: none !important;
+  }
+}
+
+/* Для очень широких экранов (> 1540px) */
+@media (min-width: 1541px) {
+  .sidebar-handle {
+    display: flex;
+  }
+}
+
+/* Медиа-запрос для планшетов и мобильных (≤ 1024px) */
+@media (max-width: 1024px) {
+  /* Сброс всех десктопных стилей для мобильных */
+  body {
+    padding-right: 0 !important;
+  }
+
+  body.sidebar-open {
+    padding-right: 0 !important;
+  }
+
+  body.sidebar-open .hero {
+    max-width: 100% !important;
+  }
+
+  body.sidebar-open footer {
+    margin-right: 0 !important;
+  }
+
+  .sidebar-right {
+    width: 280px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-right.active {
+    transform: translateX(0);
+  }
+
+  .sidebar-handle {
+    display: none !important;
+  }
+
+  .nav-container {
+    max-width: 100%;
+    padding: 0 1.5rem;
+  }
+
+  .hero {
+    max-width: 100%;
+    padding: 2rem 1.5rem;
+  }
+
+  footer {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .contact {
+    display: block;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+}
+
+/* Планшеты (≤ 768px) */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    height: auto;
+    min-height: 80px;
+  }
+
+  nav {
+    height: auto;
+    min-height: 80px;
+  }
+
+  .logo {
+    gap: 10px;
+  }
+
+  .logo-icon {
+    font-size: 1.5rem;
+    padding: 8px;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+  }
+
+  .nav-right ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .nav-right a {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    padding: 3rem 1rem 4rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .pixel-button {
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+  }
+
+  .contact {
+    padding: 2rem 1rem;
+  }
+
+  .contact h2 {
+    font-size: 1.8rem;
+  }
+
+  footer {
+    padding: 0.7rem 1rem;
+    height: auto;
+    min-height: 80px;
+  }
+}
+
+/* Мобильные телефоны (≤ 480px) */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+  }
+
+  .logo-icon {
+    font-size: 1.3rem;
+    padding: 6px;
+  }
+
+  .nav-right ul {
+    gap: 0.5rem;
+  }
+
+  .nav-right a {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .pixel-button {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* Для очень маленьких экранов (≤ 360px) */
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .sidebar-right {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   ОБЩИЕ УТИЛИТЫ (для всех страниц)
+========================================== */
+
+/* Общие контейнеры */
+.main-content {
+  padding-top: 80px; /* Отступ под навигацию */
+}
+
+/* Скрытый класс для вспомогательных элементов */
+.hidden {
+  display: none !important;
+}
+
+/* Общие переходы */
+* {
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}

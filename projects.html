@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio – Projects</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Базовый CSS  -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- CSS для страницы Projects -->
+    <link rel="stylesheet" href="css/projects.css" />
+
+    <!-- Font Awesome для иконок -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- скрипт для сайдбара -->
+    <script src="js/sidebar.js" defer></script>
+  </head>
+  <body>
+    <!-- МЕНЮ -->
+    <nav>
+      <div class="nav-container">
+        <div class="nav-left">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">DK</span>
+            <span class="logo-text">Portfolio</span>
+          </a>
+        </div>
+        <div class="nav-right">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- САЙДБАР -->
+    <aside class="sidebar-right">
+      <div class="sidebar-content">
+        <div class="sidebar-header">
+          <h3><i class="fas fa-address-card"></i> Contact & Info</h3>
+        </div>
+        <div class="sidebar-section">
+          <h4><i class="fas fa-envelope"></i> Email</h4>
+          <a href="mailto:arif254422@gmail.com" class="contact-link">
+            <i class="fas fa-envelope"></i>
+            arif254422@gmail.com
+          </a>
+          <h4><i class="fab fa-telegram"></i> Telegram</h4>
+          <a href="tel:+79535430490" class="contact-link">
+            <i class="fas fa-phone"></i>
+            +7 (953) 543-04-90
+          </a>
+          <h4><i class="fas fa-share-alt"></i> Social</h4>
+          <div class="social-links">
+            <a href="https://instagram.com/mozet_zavarim" target="_blank">
+              <i class="fab fa-instagram"></i> @mozet_zavarim
+            </a>
+            <a href="https://github.com/DmitriiKorolev" target="_blank">
+              <i class="fab fa-github"></i> DmitriiKorolev
+            </a>
+            <a
+              href="https://www.linkedin.com/in/DmitriyKorolev"
+              target="_blank"
+            >
+              <i class="fab fa-linkedin"></i> DmitriyKorolev
+            </a>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <h4><i class="fas fa-code"></i> Skills</h4>
+          <div class="skills-tags">
+            <span class="skill-tag">Web Development</span>
+            <span class="skill-tag">Networking</span>
+            <span class="skill-tag">Cyber Security</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Trading Systems</span>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <h4><i class="fas fa-globe"></i> Location & Languages</h4>
+          <div class="contact-link">
+            <i class="fas fa-map-marker-alt"></i>
+            Helsinki, Finland
+          </div>
+          <div class="contact-link">
+            <i class="fas fa-language"></i>
+            English • Russian • Finnish
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <a href="about.html" class="pixel-button sidebar-button">
+            <i class="fas fa-user-circle"></i> About Me
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="main-content projects-page">
+      <!-- HERO СЕКЦИЯ -->
+      <header class="hero projects-hero">
+        <div class="cyber-header-content">
+          <h1 class="cyber-title">PROJECT MATRIX</h1>
+          <p class="cyber-subtitle">
+            Digital artifacts of my technical journey
+          </p>
+        </div>
+
+        <div class="terminal-container">
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+              </div>
+              <span class="terminal-title">projects_terminal</span>
+            </div>
+            <div class="terminal-body">
+              <p class="terminal-line">
+                <span class="terminal-prompt">$</span> load_projects --all
+                --cyber-mode
+              </p>
+              <p class="terminal-line blinking">
+                <span class="terminal-prompt">></span> Initializing project
+                matrix...
+                <span class="blinking-cursor">█</span>
+              </p>
+              <p class="terminal-line">
+                <span class="terminal-prompt">></span> Scanning repository...
+              </p>
+              <p class="terminal-line">
+                <span class="terminal-output success"
+                  >✓ Found 8 active projects</span
+                >
+              </p>
+              <p class="terminal-line">
+                <span class="terminal-prompt">></span> Type
+                <span class="command">help</span> for commands
+              </p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="projects-container">
+        <!-- КАТЕГОРИИ КАК ПОРТАЛЫ -->
+        <section class="category-portals">
+          <div class="portal python-portal" data-category="python">
+            <div class="portal-ring">
+              <i class="fab fa-python"></i>
+            </div>
+            <h3>PYTHON REALM</h3>
+            <p class="portal-count">2 projects active</p>
+            <div class="portal-glow"></div>
+          </div>
+
+          <div class="portal web-portal" data-category="web">
+            <div class="portal-ring">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h3>WEB DIMENSION</h3>
+            <p class="portal-count">2 projects live</p>
+            <div class="portal-glow"></div>
+          </div>
+
+          <div class="portal future-portal" data-category="future">
+            <div class="portal-ring">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <h3>FUTURE HORIZONS</h3>
+            <p class="portal-count">3 projects planned</p>
+            <div class="portal-glow"></div>
+          </div>
+        </section>
+
+        <!-- РАЗДЕЛ: PYTHON ПРОЕКТЫ -->
+        <section class="projects-section" id="python-projects">
+          <div class="section-header">
+            <h2><i class="fab fa-python"></i> Python Projects</h2>
+            <p class="section-description">
+              Automation, data analysis, and API integration projects
+            </p>
+          </div>
+
+          <!-- ПРОЕКТ 1: TELEGRAM BOT -->
+          <article
+            class="project-card python-project telegram-bot-card"
+            data-status="development"
+          >
+            <div class="project-card-header">
+              <div class="project-icon">
+                <i class="fab fa-telegram"></i>
+              </div>
+              <div class="project-title-wrapper">
+                <h3 class="project-title">Telegram Bot (Learning Prototype)</h3>
+                <div class="project-status">
+                  <span class="status-badge development">
+                    <i class="fas fa-code"></i> IN DEVELOPMENT
+                  </span>
+                  <span class="project-date">2025</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ГАЛЕРЕЯ СКРИНОВ - ТОЛЬКО ОДНА ФОТО -->
+            <div class="project-gallery">
+              <div class="main-screenshot">
+                <img
+                  src="./images/bot.avif"
+                  alt="Telegram Bot Interface - Development Preview"
+                  class="project-screenshot"
+                />
+                <div class="screenshot-overlay">
+                  <button class="view-fullscreen">
+                    <i class="fas fa-expand"></i>
+                  </button>
+                  <div class="single-screenshot-label">
+                    <i class="fas fa-info-circle"></i> Only preview available
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-content">
+              <p class="project-description">
+                My first independent Python project, currently in development to
+                explore external API integration. Learning to structure bot
+                logic, work with libraries, and handle user input effectively.
+                <em>Project is actively being developed.</em>
+              </p>
+
+              <div class="project-features">
+                <h4><i class="fas fa-star"></i> Features & Progress</h4>
+                <ul class="features-list">
+                  <li>
+                    <i class="fas fa-check"></i> Basic command handlers
+                    implemented
+                  </li>
+                  <li>
+                    <i class="fas fa-spinner"></i> API integration in progress
+                  </li>
+                  <li>
+                    <i class="fas fa-clock"></i> User session management
+                    (planned)
+                  </li>
+                  <li>
+                    <i class="fas fa-clock"></i> Error handling system (planned)
+                  </li>
+                </ul>
+              </div>
+
+              <div class="project-tech-stack">
+                <h4><i class="fas fa-tools"></i> Technologies Used</h4>
+                <div class="tech-tags">
+                  <span class="tech-tag">Python 3.9</span>
+                  <span class="tech-tag">Telegram Bot API</span>
+                  <span class="tech-tag">python-telegram-bot</span>
+                  <span class="tech-tag">JSON</span>
+                  <span class="tech-tag">Requests</span>
+                </div>
+              </div>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/DmitriiKorolev"
+                  target="_blank"
+                  class="project-link github-link"
+                >
+                  <i class="fab fa-github"></i> View Code on GitHub
+                </a>
+                <button class="project-link details-link">
+                  <i class="fas fa-code-branch"></i> Development Status
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ПРОЕКТ 2: FOREX INDICATOR -->
+          <article
+            class="project-card python-project forex-indicator-card"
+            data-status="completed"
+          >
+            <div class="project-card-header">
+              <div class="project-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="project-title-wrapper">
+                <h3 class="project-title">Forex Indicator Prototype</h3>
+                <div class="project-status">
+                  <span class="status-badge completed">
+                    <i class="fas fa-check-circle"></i> COMPLETED
+                  </span>
+                  <span class="project-date">2024</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-gallery">
+              <div class="main-screenshot">
+                <img
+                  src="./images/FOR.avif"
+                  alt="Forex Indicator Analysis"
+                  class="project-screenshot"
+                />
+              </div>
+              <div class="screenshot-thumbnails">
+                <div
+                  class="thumbnail active"
+                  data-image="images/projects/forex-indicator-1.jpg"
+                >
+                  <img
+                    src="images/projects/forex-indicator-1.jpg"
+                    alt="Data Analysis"
+                  />
+                </div>
+                <div
+                  class="thumbnail"
+                  data-image="images/projects/forex-indicator-2.jpg"
+                >
+                  <img
+                    src="images/projects/forex-indicator-2.jpg"
+                    alt="Algorithm Logic"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-content">
+              <p class="project-description">
+                Experimental project for algorithmic decision-making and
+                financial data analysis. Focused on understanding market
+                patterns and implementing basic trading indicators.
+              </p>
+
+              <div class="project-tech-stack">
+                <h4><i class="fas fa-tools"></i> Technologies Used</h4>
+                <div class="tech-tags">
+                  <span class="tech-tag">Python 3.9</span>
+                  <span class="tech-tag">Pandas</span>
+                  <span class="tech-tag">NumPy</span>
+                  <span class="tech-tag">Matplotlib</span>
+                  <span class="tech-tag">Technical Analysis</span>
+                </div>
+              </div>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/DmitriiKorolev"
+                  target="_blank"
+                  class="project-link github-link"
+                >
+                  <i class="fab fa-github"></i> View Code on GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- РАЗДЕЛ: WEB DEVELOPMENT -->
+        <section class="projects-section" id="web-projects">
+          <div class="section-header">
+            <h2><i class="fas fa-laptop-code"></i> Web Development</h2>
+            <p class="section-description">
+              Frontend projects and responsive web applications
+            </p>
+          </div>
+
+          <!-- ПРОЕКТ 1: ЭТО ПОРТФОЛИО -->
+          <article
+            class="project-card web-project portfolio-website-card"
+            data-status="live"
+          >
+            <div class="project-card-header">
+              <div class="project-icon">
+                <i class="fas fa-globe"></i>
+              </div>
+              <div class="project-title-wrapper">
+                <h3 class="project-title">Portfolio Website</h3>
+                <div class="project-status">
+                  <span class="status-badge live">
+                    <i class="fas fa-broadcast-tower"></i> LIVE
+                  </span>
+                  <span class="project-date">2025</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-gallery">
+              <div class="main-screenshot">
+                <img
+                  src="./images/image (3).png"
+                  alt="Portfolio Website Screenshot"
+                  class="project-screenshot"
+                />
+              </div>
+              <div class="device-previews">
+                <div class="device mobile">
+                  <img src="./images/image (6).png" alt="Mobile View" />
+                  <span class="device-label">Mobile</span>
+                </div>
+                <div class="device tablet">
+                  <img src="./images/image (5).png" alt="Tablet View" />
+                  <span class="device-label">Tablet</span>
+                </div>
+                <div class="device desktop">
+                  <img src="./images/image (4).png" alt="Desktop View" />
+                  <span class="device-label">Desktop</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-content">
+              <p class="project-description">
+                The website you're currently viewing! A responsive portfolio
+                with cyber/8-bit aesthetic, featuring dynamic elements,
+                interactive carousel, and mobile-friendly design.
+              </p>
+
+              <div class="project-features">
+                <h4><i class="fas fa-star"></i> Key Features</h4>
+                <ul class="features-list">
+                  <li><i class="fas fa-check"></i> Fully responsive design</li>
+                  <li><i class="fas fa-check"></i> Cyber/8-bit visual theme</li>
+                  <li>
+                    <i class="fas fa-check"></i> Interactive education carousel
+                  </li>
+                  <li>
+                    <i class="fas fa-check"></i> Mobile sidebar navigation
+                  </li>
+                  <li>
+                    <i class="fas fa-check"></i> Smooth animations and
+                    transitions
+                  </li>
+                </ul>
+              </div>
+
+              <div class="project-tech-stack">
+                <h4><i class="fas fa-tools"></i> Technologies Used</h4>
+                <div class="tech-tags">
+                  <span class="tech-tag">HTML5</span>
+                  <span class="tech-tag">CSS3</span>
+                  <span class="tech-tag">JavaScript</span>
+                  <span class="tech-tag">Flexbox/Grid</span>
+                  <span class="tech-tag">Font Awesome</span>
+                  <span class="tech-tag">Responsive Design</span>
+                </div>
+              </div>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/DmitriiKorolev"
+                  target="_blank"
+                  class="project-link github-link"
+                >
+                  <i class="fab fa-github"></i> View Source Code
+                </a>
+                <a href="index.html" class="project-link demo-link">
+                  <i class="fas fa-external-link-alt"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ПРОЕКТ 2: УЧЕБНЫЕ ЗАДАНИЯ -->
+          <article
+            class="project-card web-project university-exercises-card"
+            data-status="completed"
+          >
+            <div class="project-card-header">
+              <div class="project-icon">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <div class="project-title-wrapper">
+                <h3 class="project-title">
+                  University Web Development Exercises
+                </h3>
+                <div class="project-status">
+                  <span class="status-badge completed">
+                    <i class="fas fa-check-circle"></i> COMPLETED
+                  </span>
+                  <span class="project-date">2025</span>
+                </div>
+              </div>
+            </div>
+            <div class="learning-gallery">
+              <h4><i class="fas fa-images"></i> Exercise Screenshots</h4>
+              <div class="exercises-grid">
+                <div class="exercise-item">
+                  <div class="exercise-preview">
+                    <img src="./images/image (7).png" alt="Responsive Layout" />
+                    <div class="exercise-overlay">
+                      <span class="exercise-title">Responsive Layout</span>
+                    </div>
+                  </div>
+                  <p class="exercise-desc">HTML/CSS responsive design</p>
+                </div>
+                <div class="exercise-item">
+                  <div class="exercise-preview">
+                    <img
+                      src="./images/image (8).png"
+                      alt="Web Page Structure"
+                    />
+                    <div class="exercise-overlay">
+                      <span class="exercise-title">Web Page Creation</span>
+                    </div>
+                  </div>
+                  <p class="exercise-desc">
+                    Creating complete web pages from scratch
+                  </p>
+                </div>
+                <div class="exercise-item">
+                  <div class="exercise-preview">
+                    <img src="./images/image (9).png" alt="CSS Animations" />
+                    <div class="exercise-overlay">
+                      <span class="exercise-title">CSS Animations</span>
+                    </div>
+                  </div>
+                  <p class="exercise-desc">Creating animations with CSS</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card-content">
+              <p class="project-description">
+                Collection of university assignments demonstrating progressive
+                learning in modern web development techniques and responsive
+                design principles.
+              </p>
+
+              <div class="project-features">
+                <h4><i class="fas fa-list-check"></i> Covered Topics</h4>
+                <ul class="features-list">
+                  <li>
+                    <i class="fas fa-check"></i> Responsive HTML/CSS layouts
+                  </li>
+                  <li>
+                    <i class="fas fa-check"></i> Flexbox and Grid design systems
+                  </li>
+                  <li>
+                    <i class="fas fa-check"></i> Static multi-page website
+                    structures
+                  </li>
+                  <li>
+                    <i class="fas fa-check"></i> Version control with Git/GitHub
+                  </li>
+                  <li>
+                    <i class="fas fa-check"></i> Cross-browser compatibility
+                  </li>
+                </ul>
+              </div>
+
+              <div class="project-tech-stack">
+                <h4><i class="fas fa-tools"></i> Technologies Used</h4>
+                <div class="tech-tags">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript Basics</span>
+                  <span class="tech-tag">Git</span>
+                  <span class="tech-tag">GitHub</span>
+                  <span class="tech-tag">VS Code</span>
+                </div>
+              </div>
+
+              <div class="project-links">
+                <a
+                  href="https://github.com/DmitriiKorolev"
+                  target="_blank"
+                  class="project-link github-link"
+                >
+                  <i class="fab fa-github"></i> View Exercises on GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- РАЗДЕЛ: FUTURE ROADMAP -->
+        <section class="projects-section future-section" id="future-projects">
+          <div class="section-header">
+            <h2><i class="fas fa-road"></i> Project Roadmap 2025</h2>
+            <p class="section-description">
+              Planned projects and skill development timeline
+            </p>
+          </div>
+
+          <!-- ДОРОЖНАЯ КАРТА -->
+          <div class="roadmap-timeline">
+            <div class="timeline-item" data-quarter="q2">
+              <div class="timeline-marker">
+                <span class="marker-label">Q2</span>
+              </div>
+              <div class="timeline-content">
+                <h3 class="timeline-title">Forex Analytics Dashboard</h3>
+                <p class="timeline-desc">
+                  Advanced analytics platform with real-time forex data
+                  visualization, technical indicators, and market trend
+                  analysis.
+                </p>
+                <div class="timeline-tech">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">React</span>
+                  <span class="tech-tag">Chart.js</span>
+                  <span class="tech-tag">API Integration</span>
+                </div>
+                <div class="progress-container">
+                  <div class="progress-info">
+                    <span class="progress-label">Planning Stage</span>
+                    <span class="progress-percent">25%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-quarter="q3">
+              <div class="timeline-marker">
+                <span class="marker-label">Q3</span>
+              </div>
+              <div class="timeline-content">
+                <h3 class="timeline-title">Trading Bot with Telegram</h3>
+                <p class="timeline-desc">
+                  Automated trading system with Telegram notifications, strategy
+                  execution, and performance monitoring.
+                </p>
+                <div class="timeline-tech">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Telegram API</span>
+                  <span class="tech-tag">Trading APIs</span>
+                  <span class="tech-tag">Automation</span>
+                </div>
+                <div class="progress-container">
+                  <div class="progress-info">
+                    <span class="progress-label">Concept Development</span>
+                    <span class="progress-percent">15%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 15%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-quarter="q4">
+              <div class="timeline-marker">
+                <span class="marker-label">Q4</span>
+              </div>
+              <div class="timeline-content">
+                <h3 class="timeline-title">Online E-commerce Store</h3>
+                <p class="timeline-desc">
+                  Full-stack online store with product catalog, shopping cart,
+                  user authentication, and payment integration.
+                </p>
+                <div class="timeline-tech">
+                  <span class="tech-tag">React</span>
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">MongoDB</span>
+                  <span class="tech-tag">Stripe API</span>
+                </div>
+                <div class="progress-container">
+                  <div class="progress-info">
+                    <span class="progress-label">Research Phase</span>
+                    <span class="progress-percent">10%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 10%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer>
+      <p>© <span>2025</span> | <span>Dmitriy Korolev</span></p>
+      <p>ICT Engineering Student | LAB University of Applied Sciences</p>
+    </footer>
+
+    <!-- КНОПКА САЙДБАРА -->
+    <button class="sidebar-handle" id="sidebarHandle">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ФОТО -->
+    <div class="modal-overlay" id="imageModal">
+      <div class="modal-content">
+        <button class="modal-close">
+          <i class="fas fa-times"></i>
+        </button>
+        <img src="" alt="" class="modal-image" />
+        <div class="modal-caption"></div>
+      </div>
+    </div>
+
+    <!-- JavaScript для галереи изображений -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Галерея изображений
+        const thumbnails = document.querySelectorAll(".thumbnail");
+        const modal = document.getElementById("imageModal");
+        const modalImage = modal.querySelector(".modal-image");
+        const modalCaption = modal.querySelector(".modal-caption");
+        const modalClose = modal.querySelector(".modal-close");
+
+        thumbnails.forEach((thumb) => {
+          thumb.addEventListener("click", function () {
+            const mainImg = this.closest(".project-gallery").querySelector(
+              ".main-screenshot img"
+            );
+            const newSrc =
+              this.getAttribute("data-image") || this.querySelector("img").src;
+
+            mainImg.src = newSrc;
+
+            document
+              .querySelectorAll(".thumbnail")
+              .forEach((t) => t.classList.remove("active"));
+            this.classList.add("active");
+          });
+
+          const mainImages = document.querySelectorAll(".main-screenshot img");
+          mainImages.forEach((img) => {
+            img.addEventListener("click", function () {
+              modalImage.src = this.src;
+              modalCaption.textContent = this.alt;
+              modal.classList.add("active");
+            });
+          });
+        });
+
+        modalClose.addEventListener("click", () => {
+          modal.classList.remove("active");
+        });
+
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.classList.remove("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

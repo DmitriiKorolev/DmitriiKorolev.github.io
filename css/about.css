@@ -1,0 +1,633 @@
+/* ==========================================
+   ABOUT ME PAGE STYLES
+    KoroleV Dmitriy Aleksandrovich AT00BT76-3015 WWW-suunnittelun perusteet
+========================================== */
+
+/* 1. КОНТЕЙНЕР СТРАНИЦЫ */
+.about-page {
+  max-width: calc(100% - 320px - 4rem);
+  margin: 0 auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* 2. HERO СЕКЦИЯ ДЛЯ ABOUT */
+.about-hero {
+  text-align: center;
+  padding: 3rem 0;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.about-hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, var(--accent-cyber), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 18px rgba(0, 217, 255, 0.5), 0 0 28px rgba(157, 0, 255, 0.4);
+}
+
+.about-hero p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+}
+
+/* 3. ОСНОВНЫЕ СЕКЦИИ ABOUT */
+.about-container {
+  width: 100%;
+}
+
+.about-section {
+  margin-bottom: 4rem;
+  padding: 2.5rem;
+  background: rgba(20, 20, 20, 0.5);
+  border-radius: 15px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.about-section h2 {
+  color: var(--accent-cyber);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-bottom: 2px solid rgba(0, 217, 255, 0.3);
+  padding-bottom: 0.8rem;
+  text-align: center;
+}
+
+.about-section h2 i {
+  color: var(--accent-purple);
+  font-size: 1.8rem;
+}
+
+/* Оригинальный текст */
+.about-section p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.about-section p strong {
+  color: var(--accent-cyber);
+}
+
+.about-section em {
+  color: var(--accent-purple);
+  font-style: italic;
+}
+
+/* 4. СПИСОК НАВЫКОВ */
+.skills-list {
+  color: var(--text-secondary);
+  margin: 1.5rem 0 2rem 1.5rem;
+  padding: 0;
+}
+
+.skills-list li {
+  margin-bottom: 0.8rem;
+  padding-left: 0.5rem;
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.skills-list li:before {
+  content: "▸";
+  color: var(--accent-purple);
+  position: absolute;
+  left: -1.2rem;
+  font-size: 1.2rem;
+}
+
+/* 5. КАРУСЕЛЬ ОБРАЗОВАНИЯ */
+.education-carousel {
+  position: relative;
+  margin-top: 2rem;
+  padding: 1rem;
+}
+
+/* Контейнер карусели */
+.carousel-container {
+  display: flex;
+  overflow: hidden;
+  border-radius: 15px;
+  min-height: 450px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 217, 255, 0.1);
+}
+
+/* Слайды с фоновыми изображениями */
+.carousel-slide {
+  min-width: 100%;
+  padding: 2.5rem;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.5s ease;
+  display: none;
+  position: relative;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  transform: translateX(0);
+  display: block;
+}
+
+/* Темный оверлей для читаемости текста */
+.carousel-slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.5) 0%,
+    rgba(10, 10, 10, 0.6) 50%,
+    rgba(10, 10, 10, 0.5) 100%
+  );
+  z-index: 1;
+}
+
+.slide-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Заголовок слайда */
+.slide-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.slide-icon {
+  font-size: 3rem;
+  color: var(--accent-cyber);
+  text-shadow: 0 0 15px rgba(0, 217, 255, 0.7), 0 0 30px rgba(0, 217, 255, 0.4);
+  background: rgba(10, 10, 10, 0.7);
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 217, 255, 0.5);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3),
+    inset 0 0 15px rgba(0, 217, 255, 0.1);
+}
+
+.slide-date {
+  color: var(--accent-purple);
+  font-size: 1.2rem;
+  font-weight: 600;
+  background: rgba(10, 10, 10, 0.8);
+  padding: 0.5rem 1.2rem;
+  border-radius: 25px;
+  border: 1px solid rgba(157, 0, 255, 0.5);
+  text-shadow: 0 0 10px rgba(157, 0, 255, 0.5);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 15px rgba(157, 0, 255, 0.3),
+    inset 0 0 10px rgba(157, 0, 255, 0.1);
+}
+
+/* Контент слайда */
+.slide-title {
+  color: var(--text-primary);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, var(--accent-cyber), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.4);
+}
+
+.slide-degree {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(157, 0, 255, 0.4);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+.slide-details {
+  flex: 1;
+}
+
+.slide-details p {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  padding: 0.5rem 1rem;
+  background: rgba(42, 0, 48, 0.8);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-cyber);
+}
+
+.slide-details i {
+  color: var(--accent-cyber);
+  width: 20px;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+}
+
+/* Кнопки навигации карусели */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(10, 10, 10, 0.7);
+  border: 2px solid var(--accent-cyber);
+  color: var(--accent-cyber);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.4),
+    inset 0 0 10px rgba(0, 217, 255, 0.1);
+}
+
+.prev-btn {
+  left: 20px;
+}
+
+.next-btn {
+  right: 20px;
+}
+
+.carousel-btn:hover {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.7),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Индикаторы карусели */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 2rem;
+  padding: 0.8rem;
+  background: rgba(10, 10, 10, 0.6);
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
+
+.indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.indicator.active {
+  background: var(--accent-purple);
+  transform: scale(1.3);
+  box-shadow: 0 0 15px rgba(157, 0, 255, 0.7), 0 0 25px rgba(157, 0, 255, 0.4);
+}
+
+.indicator:hover {
+  background: var(--accent-cyber);
+  transform: scale(1.2);
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+/* 6. СЕРТИФИКАТЫ */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.certificate-item {
+  padding: 1.5rem;
+  background: rgba(30, 30, 30, 0.5);
+  border-radius: 10px;
+  border: 1px solid rgba(157, 0, 255, 0.2);
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.certificate-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-cyber);
+  box-shadow: 0 10px 20px rgba(0, 217, 255, 0.2);
+}
+
+.certificate-item i {
+  font-size: 2.5rem;
+  color: var(--accent-purple);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(157, 0, 255, 0.3);
+}
+
+.certificate-item h3 {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.certificate-item p {
+  color: var(--accent-cyber);
+  font-size: 0.9rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* 7. СЕКЦИЯ КОНТАКТОВ (на странице About) */
+.contact-section {
+  text-align: center;
+  background: linear-gradient(rgba(157, 0, 255, 0.05), rgba(0, 217, 255, 0.05));
+}
+
+.contact-section p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+/* ==========================================
+   АДАПТИВНОСТЬ ДЛЯ ABOUT PAGE
+========================================== */
+
+/* Для диапазона 1033px - 1200px */
+@media (min-width: 1033px) and (max-width: 1200px) {
+  /* About Page Titles */
+  .about-hero h1 {
+    font-size: 3rem;
+  }
+
+  .about-hero p {
+    font-size: 1.1rem;
+    max-width: 700px;
+  }
+
+  .about-page {
+    max-width: calc(100% - 280px - 2rem);
+    padding: 2rem 1.5rem;
+  }
+
+  .carousel-container {
+    min-height: 400px;
+  }
+
+  .slide-title {
+    font-size: 1.8rem;
+  }
+
+  .slide-degree {
+    font-size: 1.2rem;
+  }
+
+  .slide-details p {
+    font-size: 1rem;
+  }
+
+  .about-section {
+    padding: 2rem;
+  }
+
+  .about-section h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Для диапазона 1201px - 1540px */
+@media (min-width: 1201px) and (max-width: 1540px) {
+  .about-hero h1 {
+    font-size: 3.2rem;
+  }
+
+  .about-hero p {
+    font-size: 1.15rem;
+    max-width: 750px;
+  }
+
+  .about-page {
+    max-width: calc(100% - 320px - 3rem);
+  }
+}
+
+/* Медиа-запрос для планшетов и мобильных (≤ 1024px) */
+@media (max-width: 1024px) {
+  .about-page {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+
+  .about-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .certificates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Планшеты (≤ 768px) */
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 2rem;
+  }
+
+  .about-section {
+    padding: 1.5rem;
+  }
+
+  .about-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .skills-list li {
+    font-size: 1rem;
+  }
+
+  .certificates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Карусель */
+  .carousel-container {
+    min-height: 500px;
+  }
+
+  .carousel-slide {
+    padding: 1.5rem;
+  }
+
+  .slide-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .slide-title {
+    font-size: 1.6rem;
+  }
+
+  .slide-degree {
+    font-size: 1.2rem;
+  }
+
+  .slide-details p {
+    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .slide-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2.2rem;
+  }
+}
+
+/* Мобильные телефоны (≤ 480px) */
+@media (max-width: 480px) {
+  .about-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .about-hero p {
+    font-size: 1rem;
+  }
+
+  .about-section {
+    padding: 1rem;
+  }
+
+  /* Карусель */
+  .carousel-container {
+    min-height: 550px;
+  }
+
+  .slide-date {
+    font-size: 1rem;
+  }
+
+  .carousel-indicators {
+    gap: 8px;
+    padding: 0.6rem;
+  }
+
+  .indicator {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Для очень маленьких экранов (≤ 360px) */
+@media (max-width: 360px) {
+  .about-hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .certificate-item {
+    padding: 1rem;
+  }
+
+  .certificate-item h3 {
+    font-size: 1rem;
+  }
+
+  .slide-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.8rem;
+  }
+}
+
+/* ==========================================
+   СПЕЦИФИЧНЫЕ АНИМАЦИИ ДЛЯ ABOUT
+========================================== */
+
+/* Плавное появление секций */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-section {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Задержки для анимации последовательного появления */
+.about-section:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.about-section:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.about-section:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.about-section:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+/* Анимация для сертификатов */
+.certificate-item {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.certificate-item:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.certificate-item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.certificate-item:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.certificate-item:nth-child(4) {
+  animation-delay: 0.4s;
+}

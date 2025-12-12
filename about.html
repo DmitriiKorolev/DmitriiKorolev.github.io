@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio – About Me</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS  -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- CSS About -->
+    <link rel="stylesheet" href="css/about.css" />
+
+    <!-- Font Awesome  -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- скрипт для сайдбара -->
+    <script src="js/sidebar.js" defer></script>
+
+    <!-- Скрипт для карусели -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const carousel = document.querySelector(".education-carousel");
+        const slides = document.querySelectorAll(".carousel-slide");
+        const indicators = document.querySelectorAll(".indicator");
+        const prevBtn = document.querySelector(".prev-btn");
+        const nextBtn = document.querySelector(".next-btn");
+        let currentSlide = 0;
+        let autoScroll;
+
+        function updateCarousel() {
+          slides.forEach((slide) => slide.classList.remove("active"));
+          slides[currentSlide].classList.add("active");
+
+          indicators.forEach((indicator, index) => {
+            indicator.classList.toggle("active", index === currentSlide);
+          });
+        }
+
+        function nextSlide() {
+          currentSlide = (currentSlide + 1) % slides.length;
+          updateCarousel();
+        }
+
+        function prevSlide() {
+          currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+          updateCarousel();
+        }
+
+        // Навигация
+        prevBtn.addEventListener("click", prevSlide);
+        nextBtn.addEventListener("click", nextSlide);
+
+        indicators.forEach((indicator, index) => {
+          indicator.addEventListener("click", () => {
+            currentSlide = index;
+            updateCarousel();
+          });
+        });
+
+        // Автопрокрутка
+        function startAutoScroll() {
+          autoScroll = setInterval(nextSlide, 3000);
+        }
+
+        function stopAutoScroll() {
+          clearInterval(autoScroll);
+        }
+
+        // Инициализация
+        startAutoScroll();
+
+        // Пауза при наведении
+        carousel.addEventListener("mouseenter", stopAutoScroll);
+        carousel.addEventListener("mouseleave", startAutoScroll);
+      });
+    </script>
+  </head>
+  <body>
+    <!-- МЕНЮ СВЕРХУ -->
+    <nav>
+      <div class="nav-container">
+        <!-- Левый угол: Логотип и надпись -->
+        <div class="nav-left">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">DK</span>
+            <span class="logo-text">Portfolio</span>
+          </a>
+        </div>
+
+        <!-- Правый угол: Меню -->
+        <div class="nav-right">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About Me</a></li>
+            <li><a href="projects.html">Projects</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ПРАВЫЙ САЙДБАР -->
+    <aside class="sidebar-right">
+      <div class="sidebar-content">
+        <!-- Заголовок -->
+        <div class="sidebar-header">
+          <h3><i class="fas fa-address-card"></i> Contact & Info</h3>
+        </div>
+
+        <!-- Контакты -->
+        <div class="sidebar-section">
+          <h4><i class="fas fa-envelope"></i> Email</h4>
+          <a href="mailto:arif254422@gmail.com" class="contact-link">
+            <i class="fas fa-envelope"></i>
+            arif254422@gmail.com
+          </a>
+
+          <h4><i class="fab fa-telegram"></i> Telegram</h4>
+          <a href="tel:+79535430490" class="contact-link">
+            <i class="fas fa-phone"></i>
+            +7 (953) 543-04-90
+          </a>
+
+          <h4><i class="fas fa-share-alt"></i> Social</h4>
+          <div class="social-links">
+            <a href="https://instagram.com/mozet_zavarim" target="_blank">
+              <i class="fab fa-instagram"></i> @mozet_zavarim
+            </a>
+            <a href="https://github.com/DmitriiKorolev" target="_blank">
+              <i class="fab fa-github"></i> DmitriiKorolev
+            </a>
+            <a
+              href="https://www.linkedin.com/in/DmitriyKorolev"
+              target="_blank"
+            >
+              <i class="fab fa-linkedin"></i> DmitriyKorolev
+            </a>
+          </div>
+        </div>
+
+        <!-- Навыки -->
+        <div class="sidebar-section">
+          <h4><i class="fas fa-code"></i> Skills</h4>
+          <div class="skills-tags">
+            <span class="skill-tag">Web Development</span>
+            <span class="skill-tag">Networking</span>
+            <span class="skill-tag">Cyber Security</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Trading Systems</span>
+          </div>
+        </div>
+
+        <!-- Локация и языки -->
+        <div class="sidebar-section">
+          <h4><i class="fas fa-globe"></i> Location & Languages</h4>
+          <div class="contact-link">
+            <i class="fas fa-map-marker-alt"></i>
+            Helsinki, Finland
+          </div>
+          <div class="contact-link">
+            <i class="fas fa-language"></i>
+            English • Russian • Finnish
+          </div>
+        </div>
+
+        <!-- Кнопка -->
+        <div class="sidebar-section">
+          <a href="projects.html" class="pixel-button sidebar-button">
+            <i class="fas fa-laptop-code"></i> View Projects
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="main-content about-page">
+      <!-- Hero -->
+      <header class="hero about-hero">
+        <h1>About Me</h1>
+        <p>
+          My name is <strong>Dmitriy Korolev</strong>, and I am transitioning
+          from emergency services to information technology, combining
+          discipline and problem-solving skills from both fields.
+        </p>
+      </header>
+
+      <main class="about-container">
+        <!-- Оригинальный текст -->
+        <section class="about-section">
+          <p>
+            I began my journey in the field of information technology in
+            November 2024 by completing introductory courses on TryHackMe,
+            covering networking, Linux, Windows fundamentals, and cybersecurity.
+            These modules gave me a solid understanding of the structure of the
+            Internet, networking principles, and secure system configuration.
+          </p>
+
+          <p>
+            In August 2025, I enrolled in the Bachelor of Engineering in
+            Information and Communications Technology program at LAB University
+            of Applied Sciences. My studies are conducted through
+            <em>online studies (verkkoopinnot)</em>, allowing me to continue
+            working while developing my ICT skills.
+          </p>
+
+          <h2><i class="fas fa-laptop-code"></i> Technologies and Skills</h2>
+          <ul class="skills-list">
+            <li>Python</li>
+            <li>HTML, CSS, Sass</li>
+            <li>Responsive design (Flexbox, Grid)</li>
+            <li>Git and GitHub</li>
+            <li>
+              Networking fundamentals (WAN/LAN, DNS, DHCP, VLAN, Routing, QoS,
+              VPN)
+            </li>
+            <li>
+              Information security basics (PGP/GPG, encryption, security
+              concepts)
+            </li>
+            <li>Linux (everyday usage and basic configuration)</li>
+          </ul>
+
+          <p>
+            Before entering the ICT field, I worked as a rescue worker in
+            Russia. Currently, I work as a paramedic in Finland, which has
+            strengthened my ability to handle high-pressure situations, maintain
+            attention to detail, and make decisions quickly—skills that I also
+            apply in technical environments.
+          </p>
+
+          <p>
+            My long-term goal is to specialize in networking or cybersecurity
+            and build a career within the technology sector.
+          </p>
+        </section>
+
+        <!-- Образование -->
+        <section class="about-section education-section">
+          <h2><i class="fas fa-graduation-cap"></i> Education Journey</h2>
+
+          <div class="education-carousel">
+            <!-- Кнопки навигации -->
+            <button class="carousel-btn prev-btn">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <button class="carousel-btn next-btn">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Контейнер карусели -->
+            <div class="carousel-container">
+              <!-- Слайд 1: LAB University -->
+              <div
+                class="carousel-slide active"
+                style="
+                  background-image: linear-gradient(
+                      rgba(10, 10, 10, 0),
+                      rgba(10, 10, 10, 0)
+                    ),
+                    url('./images/prog.avif');
+                "
+              >
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                  <div class="slide-header">
+                    <div class="slide-icon">
+                      <i class="fas fa-university"></i>
+                    </div>
+                    <div class="slide-date">2025 – Present</div>
+                  </div>
+                  <h3 class="slide-title">
+                    LAB University of Applied Sciences
+                  </h3>
+                  <p class="slide-degree">
+                    Bachelor of Engineering in Information and Communications
+                    Technology
+                  </p>
+                  <div class="slide-details">
+                    <p>
+                      <i class="fas fa-laptop"></i> Online studies
+                      (verkkoopinnot)
+                    </p>
+
+                    <p>
+                      <i class="fas fa-graduation-cap"></i> Bachelor's degree
+                      program
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Слайд 2: TryHackMe -->
+              <div
+                class="carousel-slide"
+                style="
+                  background-image: linear-gradient(
+                      rgba(10, 10, 10, 0),
+                      rgba(10, 10, 10, 0)
+                    ),
+                    url('./images/hack.avif');
+                "
+              >
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                  <div class="slide-header">
+                    <div class="slide-icon">
+                      <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="slide-date">2024</div>
+                  </div>
+                  <h3 class="slide-title">TryHackMe</h3>
+                  <p class="slide-degree">Cybersecurity Fundamentals</p>
+                  <div class="slide-details">
+                    <p>
+                      <i class="fas fa-network-wired"></i> Networking
+                      fundamentals
+                    </p>
+                    <p>
+                      <i class="fab fa-linux"></i> Linux & Windows
+                      administration
+                    </p>
+                    <p>
+                      <i class="fas fa-lock"></i> Information security concepts
+                    </p>
+                    <p>
+                      <i class="fas fa-bug"></i> Practical penetration testing
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Слайд 3: Paramedic -->
+              <div
+                class="carousel-slide"
+                style="
+                  background-image: linear-gradient(
+                      rgba(10, 10, 10, 0),
+                      rgba(10, 10, 10, 0)
+                    ),
+                    url('./images/med.avif');
+                "
+              >
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                  <div class="slide-header">
+                    <div class="slide-icon">
+                      <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="slide-date">2022 – 2024</div>
+                  </div>
+                  <h3 class="slide-title">Stadin ammatti-ja aikuisopisto</h3>
+                  <p class="slide-degree">
+                    Basic Vocational Qualification in Social and Health Care
+                  </p>
+                  <div class="slide-details">
+                    <p>
+                      <i class="fas fa-user-md"></i> Basic Level Paramedic
+                      (Perustason ensihoitaja)
+                    </p>
+                    <p>
+                      <i class="fas fa-heartbeat"></i> Emergency medical care
+                    </p>
+                    <p>
+                      <i class="fas fa-crosshairs"></i> Crisis management
+                      training
+                    </p>
+                    <p><i class="fas fa-users"></i> Team coordination skills</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Слайд 4: Building Constructor -->
+              <div
+                class="carousel-slide"
+                style="
+                  background-image: linear-gradient(
+                      rgba(10, 10, 10, 0),
+                      rgba(10, 10, 10, 0)
+                    ),
+                    url('./images/bild.avif');
+                "
+              >
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                  <div class="slide-header">
+                    <div class="slide-icon">
+                      <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div class="slide-date">2020 – 2022</div>
+                  </div>
+                  <h3 class="slide-title">
+                    Pohjois-Karjalan koulutuskuntayhtymä Riveria
+                  </h3>
+                  <p class="slide-degree">
+                    Building Constructor (Talonrakentaja)
+                  </p>
+                  <div class="slide-details">
+                    <p><i class="fas fa-tools"></i> Construction techniques</p>
+                    <p>
+                      <i class="fas fa-ruler-combined"></i> Building planning
+                      and design
+                    </p>
+                    <p>
+                      <i class="fas fa-hard-hat"></i> Workplace safety protocols
+                    </p>
+                    <p>
+                      <i class="fas fa-clipboard-check"></i> Quality control
+                      standards
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Слайд 5: Presidential Academy -->
+              <div
+                class="carousel-slide"
+                style="
+                  background-image: linear-gradient(
+                      rgba(10, 10, 10, 0),
+                      rgba(10, 10, 10, 0)
+                    ),
+                    url('./images/admi.avif');
+                "
+              >
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                  <div class="slide-header">
+                    <div class="slide-icon">
+                      <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="slide-date">2014 – 2019</div>
+                  </div>
+                  <h3 class="slide-title">
+                    Russian Presidential Academy of National Economy and Public
+                    Administration
+                  </h3>
+                  <p class="slide-degree">State and Regional Administration</p>
+                  <div class="slide-details">
+                    <p>
+                      <i class="fas fa-globe"></i> Public administration systems
+                    </p>
+                    <p>
+                      <i class="fas fa-chart-line"></i> Economic policy and
+                      planning
+                    </p>
+                    <p>
+                      <i class="fas fa-users-cog"></i> Organizational management
+                    </p>
+                    <p>
+                      <i class="fas fa-balance-scale"></i> Legal and regulatory
+                      frameworks
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Слайд 6: Railway School -->
+              <div
+                class="carousel-slide"
+                style="
+                  background-image: linear-gradient(
+                      rgba(10, 10, 10, 0),
+                      rgba(10, 10, 10, 0)
+                    ),
+                    url('./images/rail.avif');
+                "
+              >
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                  <div class="slide-header">
+                    <div class="slide-icon">
+                      <i class="fas fa-train"></i>
+                    </div>
+                    <div class="slide-date">2009 – 2013</div>
+                  </div>
+                  <h3 class="slide-title">
+                    Rautatien ammattikoulu Petroskoi, Russia
+                  </h3>
+                  <p class="slide-degree">
+                    Railway Construction Worker and Technician
+                  </p>
+                  <div class="slide-details">
+                    <p>
+                      <i class="fas fa-road"></i> Railway construction methods
+                    </p>
+                    <p>
+                      <i class="fas fa-cogs"></i> Technical maintenance
+                      procedures
+                    </p>
+                    <p>
+                      <i class="fas fa-hard-hat"></i> Industrial safety
+                      standards
+                    </p>
+                    <p>
+                      <i class="fas fa-project-diagram"></i> Infrastructure
+                      planning
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Индикаторы слайдовточки -->
+            <div class="carousel-indicators">
+              <span class="indicator active" data-slide="0"></span>
+              <span class="indicator" data-slide="1"></span>
+              <span class="indicator" data-slide="2"></span>
+              <span class="indicator" data-slide="3"></span>
+              <span class="indicator" data-slide="4"></span>
+              <span class="indicator" data-slide="5"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Секция: Сертификаты -->
+        <section class="about-section certificates-section">
+          <h2><i class="fas fa-certificate"></i> Certificates & Licenses</h2>
+
+          <div class="certificates-grid">
+            <div class="certificate-item">
+              <i class="fas fa-passport"></i>
+              <h3>Hygiene Passport</h3>
+              <p>Currently valid</p>
+            </div>
+
+            <div class="certificate-item">
+              <i class="fas fa-hard-hat"></i>
+              <h3>Occupational Safety Card</h3>
+              <p>Valid until 09.2025</p>
+            </div>
+
+            <div class="certificate-item">
+              <i class="fas fa-fire-extinguisher"></i>
+              <h3>Fire Safety Card</h3>
+              <p>Valid until 11.2025</p>
+            </div>
+
+            <div class="certificate-item">
+              <i class="fas fa-car"></i>
+              <h3>Driver's License</h3>
+              <p>Categories: С, С1, B, B1, A, A1, M</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Секция: Контакты -->
+        <section class="about-section contact-section">
+          <h2><i class="fas fa-envelope"></i> Get In Touch</h2>
+          <p>
+            I'm always open to discussing technology, potential collaborations,
+            or opportunities in the ICT field.
+          </p>
+          <button class="pixel-button contact-me-btn" onclick="openSidebar()">
+            <i class="fas fa-paper-plane"></i> Contact Me
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+      <p>© <span>2025</span> | <span>Dmitriy Korolev</span></p>
+      <p>ICT Engineering Student | LAB University of Applied Sciences</p>
+    </footer>
+
+    <!-- Кнопка для открытия/закрытия сайдбара -->
+    <button class="sidebar-handle" id="sidebarHandle">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+  </body>
+</html>

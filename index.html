@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio – Home</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Базовый CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- CSS для главной страницы -->
+    <link rel="stylesheet" href="css/home.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- скрипт для сайдбара -->
+    <script src="js/sidebar.js" defer></script>
+  </head>
+  <body>
+    <!-- МЕНЮ СВЕРХУ -->
+    <nav>
+      <div class="nav-container">
+        <!-- Левый угол: Логотип и надпись -->
+        <div class="nav-left">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">DK</span>
+            <span class="logo-text">Portfolio</span>
+          </a>
+        </div>
+        <!-- Правый угол: Меню -->
+        <div class="nav-right">
+          <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="projects.html">Projects</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ПРАВЫЙ САЙДБАР -->
+    <aside class="sidebar-right">
+      <div class="sidebar-content">
+        <!-- Заголовок -->
+        <div class="sidebar-header">
+          <h3><i class="fas fa-address-card"></i> Contact & Info</h3>
+        </div>
+
+        <!-- Контакты -->
+        <div class="sidebar-section">
+          <h4><i class="fas fa-envelope"></i> Email</h4>
+          <a href="mailto:arif254422@gmail.com" class="contact-link">
+            <i class="fas fa-envelope"></i>
+            arif254422@gmail.com
+          </a>
+
+          <h4><i class="fab fa-telegram"></i> Telegram</h4>
+          <a href="tel:+79535430490" class="contact-link">
+            <i class="fas fa-phone"></i>
+            +7 (953) 543-04-90
+          </a>
+
+          <h4><i class="fas fa-share-alt"></i> Social</h4>
+          <div class="social-links">
+            <a href="https://instagram.com/mozet_zavarim" target="_blank">
+              <i class="fab fa-instagram"></i> @mozet_zavarim
+            </a>
+            <a href="https://github.com/DmitriiKorolev" target="_blank">
+              <i class="fab fa-github"></i> DmitriiKorolev
+            </a>
+            <a
+              href="https://www.linkedin.com/in/DmitriyKorolev"
+              target="_blank"
+            >
+              <i class="fab fa-linkedin"></i> DmitriyKorolev
+            </a>
+          </div>
+        </div>
+
+        <!-- Навыки -->
+        <div class="sidebar-section">
+          <h4>
+            <i class="fas fa-laptop-code"></i>
+            Skills
+          </h4>
+          <div class="skills-tags">
+            <span class="skill-tag">Web Development</span>
+            <span class="skill-tag">Networking</span>
+            <span class="skill-tag">Cyber Security</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Trading Systems</span>
+          </div>
+        </div>
+
+        <!-- Локация и языки -->
+        <div class="sidebar-section">
+          <h4><i class="fas fa-globe"></i> Location & Languages</h4>
+
+          <!-- Локация -->
+          <div class="contact-link">
+            <i class="fas fa-map-marker-alt"></i>
+            Helsinki, Finland
+          </div>
+
+          <!-- Языки -->
+          <div class="contact-link">
+            <i class="fas fa-language"></i>
+            English Russian Finnish
+          </div>
+        </div>
+
+        <!-- Кнопка -->
+        <div class="sidebar-section">
+          <a href="about.html" class="pixel-button sidebar-button">
+            <i class="fas fa-user-circle"></i> More About Me
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+
+    <!-- Hero -->
+    <header class="hero">
+      <h1>Welcome to My Portfolio</h1>
+      <p>
+        My name is <strong>Dmitriy Korolev</strong>, and I am a student in the
+        Bachelor of Engineering in Information and Communications Technology
+        program at LAB University of Applied Sciences in Lahti. I am developing
+        my skills in web development, networking, and information security.
+        Through academic studies and independent practice, I work with modern
+        development tools, network infrastructure, operating systems, and
+        security principles. On this website, you will find information about my
+        background, areas of professional focus, and examples of both completed
+        and ongoing projects. My goal is to build strong technical competence in
+        ICT and apply these skills in a professional environment.
+      </p>
+      <a href="projects.html" class="pixel-button">View Projects</a>
+    </header>
+
+    <!-- Mini Portfolio -->
+    <section class="portfolio-preview">
+      <h2>Featured Projects</h2>
+      <div class="project-cards">
+        <!-- Проект 1 -->
+        <div
+          class="project-card"
+          style="
+            background-image: url('./images/paul-steuber-M7_rGXAju-8-unsplash.jpg');
+          "
+        >
+          <h3>Online Store</h3>
+          <p>
+            A full-stack e-commerce platform with shopping cart, product
+            catalog, and secure checkout.
+          </p>
+        </div>
+
+        <!-- Проект 2 -->
+        <div
+          class="project-card"
+          style="
+            background-image: url('./images/adam-smigielski-K5mPtONmpHM-unsplash.jpg');
+          "
+        >
+          <h3>Forex Analytics Site</h3>
+          <p>
+            Website with real-time forex indicators, charts, and trend analysis
+            for traders.
+          </p>
+        </div>
+
+        <!-- Проект 3 -->
+        <div
+          class="project-card"
+          style="
+            background-image: url('./images/aedrian-salazar-MTxseYMqYzk-unsplash.jpg');
+          "
+        >
+          <h3>Trading Bot with Telegram Notifications</h3>
+          <p>
+            Automated trading bot that executes strategies and sends updates via
+            Telegram.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+      <p>© <span>2025</span> | <span>Dmitriy Korolev</span></p>
+      <p>ICT Engineering Student | LAB University of Applied Sciences</p>
+    </footer>
+
+    <!-- Кнопка для открытия/закрытия сайдбара -->
+    <button class="sidebar-handle" id="sidebarHandle">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+  </body>
+</html>
