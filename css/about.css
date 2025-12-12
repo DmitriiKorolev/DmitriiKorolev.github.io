@@ -385,7 +385,7 @@
 }
 
 /* ==========================================
-   АДАПТИВНОСТЬ ДЛЯ ABOUT PAGE
+   АДАПТИВНОСТЬ ДЛЯ ABOUT PAGE С АККОРДЕОНОМ
 ========================================== */
 
 /* Для диапазона 1033px - 1200px */
@@ -405,8 +405,10 @@
     padding: 2rem 1.5rem;
   }
 
+  /* КАРУСЕЛЬ: оптимизация для средних экранов */
   .carousel-container {
-    min-height: 400px;
+    min-height: 380px;
+    max-height: 420px;
   }
 
   .slide-title {
@@ -419,6 +421,8 @@
 
   .slide-details p {
     font-size: 1rem;
+    padding: 0.5rem 0.9rem;
+    margin-bottom: 0.6rem;
   }
 
   .about-section {
@@ -460,12 +464,41 @@
   .certificates-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* КАРУСЕЛЬ: оптимизация для планшетов */
+  .carousel-container {
+    min-height: 350px !important;
+    max-height: 400px;
+  }
+
+  .carousel-slide {
+    padding: 1.8rem;
+  }
+
+  .slide-title {
+    font-size: 1.7rem;
+  }
+
+  .slide-degree {
+    font-size: 1.15rem;
+  }
 }
 
-/* Планшеты (≤ 768px) */
+/* ==========================================
+   ПЛАНШЕТЫ И МОБИЛЬНЫЕ (≤ 768px)
+   КАРУСЕЛЬ СКРЫВАЕТСЯ, ПОКАЗЫВАЕТСЯ АККОРДЕОН
+========================================== */
+
 @media (max-width: 768px) {
+  /* Общие стили для мобильных */
   .about-hero h1 {
     font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .about-hero p {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   .about-section {
@@ -474,95 +507,173 @@
 
   .about-section h2 {
     font-size: 1.6rem;
+    margin-bottom: 1.2rem;
   }
 
   .skills-list li {
     font-size: 1rem;
+    margin-bottom: 0.6rem;
   }
 
   .certificates-grid {
     grid-template-columns: 1fr;
+    gap: 1.2rem;
   }
 
-  /* Карусель */
-  .carousel-container {
-    min-height: 500px;
+  /* ========== ВАЖНОЕ: СКРЫВАЕМ КАРУСЕЛЬ, ПОКАЗЫВАЕМ АККОРДЕОН ========== */
+  .education-carousel {
+    display: none !important; /* Скрываем карусель на мобильных */
   }
 
-  .carousel-slide {
-    padding: 1.5rem;
+  .education-accordion {
+    display: block !important; /* Показываем аккордеон на мобильных */
+    margin-top: 1.5rem;
   }
 
-  .slide-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+  /* Стили аккордеона */
+  .accordion-item {
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
 
-  .slide-title {
-    font-size: 1.6rem;
-  }
-
-  .slide-degree {
-    font-size: 1.2rem;
-  }
-
-  .slide-details p {
+  .accordion-header {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    background: rgba(0, 217, 255, 0.05);
+    border: none;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
     font-size: 1rem;
-    padding: 0.4rem 0.8rem;
+    text-align: left;
+    transition: all 0.3s;
+    font-weight: 500;
   }
 
-  .carousel-btn {
-    width: 40px;
-    height: 40px;
+  .accordion-header:hover {
+    background: rgba(0, 217, 255, 0.1);
+  }
+
+  .accordion-header:active {
+    transform: translateY(1px);
+  }
+
+  .accordion-header i:first-child {
+    color: var(--accent-cyber);
+    margin-right: 12px;
     font-size: 1.2rem;
+    flex-shrink: 0;
   }
 
-  .slide-icon {
-    width: 60px;
-    height: 60px;
-    font-size: 2.2rem;
+  .accordion-header span {
+    flex: 1;
+    margin-right: 10px;
+    line-height: 1.4;
+  }
+
+  .accordion-header .fa-chevron-down {
+    transition: transform 0.3s ease;
+    color: var(--accent-purple);
+    flex-shrink: 0;
+  }
+
+  .accordion-header.active .fa-chevron-down {
+    transform: rotate(180deg);
+  }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: rgba(10, 10, 10, 0.4);
+  }
+
+  .accordion-content.active {
+    max-height: 500px;
+  }
+
+  .accordion-degree {
+    color: var(--accent-cyber);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 1rem 1.5rem 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+  }
+
+  .accordion-content p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 0.6rem 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .accordion-content p:last-child {
+    border-bottom: none;
+    padding-bottom: 1.2rem;
+  }
+
+  .accordion-content i {
+    color: var(--accent-cyber);
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
   }
 }
 
-/* Мобильные телефоны (≤ 480px) */
+/* ==========================================
+   МОБИЛЬНЫЕ ТЕЛЕФОНЫ (≤ 480px)
+========================================== */
+
 @media (max-width: 480px) {
   .about-hero h1 {
     font-size: 1.8rem;
   }
 
   .about-hero p {
-    font-size: 1rem;
+    font-size: 0.95rem;
+    padding: 0 0.5rem;
   }
 
   .about-section {
-    padding: 1rem;
+    padding: 1.2rem;
   }
 
-  /* Карусель */
-  .carousel-container {
-    min-height: 550px;
+  /* Аккордеон для маленьких экранов */
+  .accordion-header {
+    padding: 1rem 1.2rem;
+    font-size: 0.95rem;
   }
 
-  .slide-date {
+  .accordion-header span {
+    font-size: 0.9rem;
+  }
+
+  .accordion-header i:first-child {
+    font-size: 1.1rem;
+    margin-right: 10px;
+  }
+
+  .accordion-content p {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .accordion-degree {
+    margin: 0.8rem 1.2rem 0.6rem;
     font-size: 1rem;
-  }
-
-  .carousel-indicators {
-    gap: 8px;
-    padding: 0.6rem;
-  }
-
-  .indicator {
-    width: 10px;
-    height: 10px;
-  }
-}
-
-/* Для очень маленьких экранов (≤ 360px) */
-@media (max-width: 360px) {
-  .about-hero h1 {
-    font-size: 1.6rem;
   }
 
   .certificate-item {
@@ -570,13 +681,50 @@
   }
 
   .certificate-item h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* ==========================================
+   ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (≤ 360px)
+========================================== */
+
+@media (max-width: 360px) {
+  .about-hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .certificate-item {
+    padding: 0.8rem;
+  }
+
+  .certificate-item h3 {
     font-size: 1rem;
   }
 
-  .slide-icon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.8rem;
+  /* Аккордеон для очень маленьких экранов */
+  .accordion-header {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .accordion-header span {
+    font-size: 0.85rem;
+  }
+
+  .accordion-content p {
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* ==========================================
+   ДЕСКТОП (≥ 769px): СКРЫВАЕМ АККОРДЕОН
+========================================== */
+
+@media (min-width: 769px) {
+  .education-accordion {
+    display: none !important; /* Скрываем аккордеон на десктопе */
   }
 }
 

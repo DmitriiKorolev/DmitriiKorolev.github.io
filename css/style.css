@@ -559,9 +559,11 @@ footer p:last-child {
   }
 }
 
-/* Медиа-запрос для планшетов и мобильных (≤ 1024px) */
+/* ==========================================
+   ПЛАНШЕТЫ И МОБИЛЬНЫЕ (≤ 1024px)
+========================================== */
+
 @media (max-width: 1024px) {
-  /* Сброс всех десктопных стилей для мобильных */
   body {
     padding-right: 0 !important;
   }
@@ -597,9 +599,15 @@ footer p:last-child {
     padding: 0 1.5rem;
   }
 
+  .main-content {
+    padding-top: 110px !important;
+  }
+
   .hero {
     max-width: 100%;
-    padding: 2rem 1.5rem;
+    padding: 3rem 1.5rem 4rem !important;
+    padding-top: 60px !important;
+    min-height: auto !important;
   }
 
   footer {
@@ -616,19 +624,22 @@ footer p:last-child {
   }
 }
 
-/* Планшеты (≤ 768px) */
+/* ==========================================
+   ПЛАНШЕТЫ (≤ 768px)
+========================================== */
+
 @media (max-width: 768px) {
   .nav-container {
     flex-direction: column;
     gap: 1rem;
     padding: 1rem;
     height: auto;
-    min-height: 80px;
+    min-height: 95px;
   }
 
   nav {
     height: auto;
-    min-height: 80px;
+    min-height: 95px;
   }
 
   .logo {
@@ -656,15 +667,26 @@ footer p:last-child {
   }
 
   .hero {
-    padding: 3rem 1rem 4rem;
+    padding: 3rem 1rem 4rem !important;
+    padding-top: 80px !important;
   }
 
   .hero h1 {
     font-size: 2.2rem;
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+    line-height: 1.2;
   }
 
   .hero p {
     font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Особые стили для hero секций разных страниц */
+  .about-hero,
+  .projects-hero {
+    padding-top: 90px !important;
   }
 
   .pixel-button {
@@ -687,10 +709,44 @@ footer p:last-child {
   }
 }
 
-/* Мобильные телефоны (≤ 480px) */
+/* ==========================================
+   ОСОБЫЕ ИСПРАВЛЕНИЯ ДЛЯ ГЛАВНОЙ СТРАНИЦЫ
+========================================== */
+
+@media (max-width: 768px) {
+  /* Главная страница: ОЧЕНЬ большие отступы */
+  .hero:not(.about-hero):not(.projects-hero) {
+    padding-top: 140px !important;
+    padding-bottom: 60px !important;
+    min-height: calc(100vh - 140px) !important;
+  }
+
+  .hero:not(.about-hero):not(.projects-hero) h1 {
+    font-size: 2.4rem !important;
+    margin-top: 60px !important;
+    padding-top: 40px !important;
+    line-height: 1.2;
+  }
+
+  .hero:not(.about-hero):not(.projects-hero) p {
+    margin-top: 40px !important;
+    padding-top: 20px !important;
+  }
+}
+
+/* ==========================================
+   МОБИЛЬНЫЕ ТЕЛЕФОНЫ (≤ 480px)
+   ОБЪЕДИНЕННЫЙ МЕДИА-ЗАПРОС
+========================================== */
+
 @media (max-width: 480px) {
-  .hero h1 {
-    font-size: 1.8rem;
+  /* Навигация */
+  .nav-container {
+    min-height: 100px;
+  }
+
+  nav {
+    min-height: 100px;
   }
 
   .logo-text {
@@ -711,20 +767,120 @@ footer p:last-child {
     font-size: 0.8rem;
   }
 
+  /* Общие стили для всех hero секций */
+  .main-content {
+    padding-top: 120px !important;
+  }
+
+  .hero {
+    padding: 2.5rem 1rem 3.5rem !important;
+    padding-top: 70px !important;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+    line-height: 1.2;
+    margin-top: 15px !important;
+    padding-top: 15px !important;
+  }
+
+  .about-hero h1,
+  .projects-hero .cyber-title {
+    font-size: 1.9rem !important;
+    margin-top: 20px !important;
+  }
+
+  /* Для страницы Projects */
+  .cyber-title {
+    font-size: 1.8rem !important;
+    word-break: break-word;
+    line-height: 1.3;
+  }
+
+  /* Кнопки */
   .pixel-button {
-    padding: 0.8rem 1.2rem;
-    font-size: 0.7rem;
+    padding: 0.9rem 1.3rem;
+    font-size: 0.75rem;
+  }
+
+  .hero:not(.about-hero):not(.projects-hero) {
+    padding-top: 120px !important;
+    padding-bottom: 50px !important;
+  }
+
+  .hero:not(.about-hero):not(.projects-hero) h1 {
+    font-size: 2rem !important;
+    margin-top: 50px !important;
+    padding-top: 35px !important;
   }
 }
 
-/* Для очень маленьких экранов (≤ 360px) */
+/* ==========================================
+   ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (≤ 360px)
+========================================== */
+
 @media (max-width: 360px) {
+  /* Навигация */
+  .nav-container {
+    min-height: 105px;
+  }
+
+  nav {
+    min-height: 105px;
+  }
+
+  .logo-text {
+    font-size: 1rem;
+  }
+
+  .logo-icon {
+    font-size: 1.2rem;
+    padding: 5px;
+  }
+
+  .nav-right a {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  /* Общие стили */
+  .main-content {
+    padding-top: 130px !important;
+  }
+
+  .hero {
+    padding: 2rem 0.8rem 3rem !important;
+    padding-top: 60px !important;
+  }
+
   .hero h1 {
     font-size: 1.6rem;
+    margin-top: 20px !important;
+    padding-top: 20px !important;
+  }
+
+  .about-hero h1 {
+    font-size: 1.7rem !important;
+    margin-top: 25px !important;
+  }
+
+  .cyber-title {
+    font-size: 1.6rem !important;
   }
 
   .sidebar-right {
     width: 100%;
+  }
+
+  /* Главная страница */
+  .hero:not(.about-hero):not(.projects-hero) {
+    padding-top: 110px !important; /* Увеличили: было 90px */
+  }
+
+  .hero:not(.about-hero):not(.projects-hero) h1 {
+    font-size: 1.8rem !important;
+    margin-top: 45px !important; /* Увеличили: было 35px */
+    padding-top: 30px !important; /* Увеличили: было 20px */
   }
 }
 
@@ -732,12 +888,10 @@ footer p:last-child {
    ОБЩИЕ УТИЛИТЫ (для всех страниц)
 ========================================== */
 
-/* Общие контейнеры */
+/* Общие контейнеры - ОСНОВНОЙ ОТСТУП ПОД НАВИГАЦИЮ */
 .main-content {
-  padding-top: 80px; /* Отступ под навигацию */
 }
 
-/* Скрытый класс для вспомогательных элементов */
 .hidden {
   display: none !important;
 }
@@ -745,4 +899,29 @@ footer p:last-child {
 /* Общие переходы */
 * {
   transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+/* ==========================================
+   ДОПОЛНИТЕЛЬНЫЕ ФИКСЫ ДЛЯ НАВИГАЦИИ
+========================================== */
+
+nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1100 !important;
+}
+
+@media (max-width: 1024px) {
+  body {
+    padding-top: 0 !important;
+  }
+
+  /* Фикс для iOS Safari */
+  @supports (-webkit-touch-callout: none) {
+    .main-content {
+      padding-top: calc(110px + env(safe-area-inset-top)) !important;
+    }
+  }
 }
