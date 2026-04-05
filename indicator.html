@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Анализ Форекс: Реальные индикаторы в реальном времени</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chart.js для собственного графика -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- TradingView Widget -->
+    <script
+      type="text/javascript"
+      src="https://s3.tradingview.com/tv.js"
+    ></script>
+    <!-- Axios для API запросов -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <!-- Главный контейнер -->
+    <div class="app-container">
+      <!-- Шапка -->
+      <header class="app-header">
+        <div class="header-content">
+          <h1>
+            <i class="fas fa-chart-line"></i> Анализ Форекс: Реальные индикаторы
+          </h1>
+          <p class="subtitle">
+            Реальный график + реальные данные + реальный анализ
+          </p>
+        </div>
+        <div class="market-info">
+          <div class="currency-selector">
+            <select id="currencySelect">
+              <option value="EURUSD">EUR/USD</option>
+              <option value="GBPUSD">GBP/USD</option>
+              <option value="USDJPY">USD/JPY</option>
+              <option value="XAUUSD">XAU/USD</option>
+              <option value="BTCUSD">BTC/USD</option>
+            </select>
+          </div>
+          <div class="timeframe-selector">
+            <button class="timeframe-btn active" data-tf="15">15M</button>
+            <button class="timeframe-btn" data-tf="60">1H</button>
+            <button class="timeframe-btn" data-tf="240">4H</button>
+            <button class="timeframe-btn" data-tf="D">День</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Основной контейнер для графика -->
+      <div class="chart-main-container">
+        <!-- Левая колонка: График и быстрые индикаторы -->
+        <div class="left-column">
+          <!-- Реальный график TradingView -->
+          <section class="chart-section">
+            <div class="section-header">
+              <h2>
+                <i class="fas fa-chart-bar"></i> Реальный график с индикаторами
+              </h2>
+              <div class="chart-controls">
+                <button class="control-btn indicator-btn" data-indicator="MA">
+                  <i class="fas fa-chart-area"></i> MA
+                </button>
+                <button class="control-btn indicator-btn" data-indicator="RSI">
+                  <i class="fas fa-wave-square"></i> RSI
+                </button>
+                <button class="control-btn indicator-btn" data-indicator="MACD">
+                  <i class="fas fa-chart-bar"></i> MACD
+                </button>
+                <button class="control-btn indicator-btn" data-indicator="BB">
+                  <i class="fas fa-arrows-alt-h"></i> BB
+                </button>
+                <button class="control-btn" id="clearIndicators">
+                  <i class="fas fa-trash"></i> Очистить
+                </button>
+                <button class="control-btn" id="refreshBtn">
+                  <i class="fas fa-sync-alt"></i> Обновить
+                </button>
+              </div>
+            </div>
+            <!-- Контейнер для TradingView -->
+            <div id="tradingview_chart" class="tradingview-chart"></div>
+            <div class="current-price">
+              <span class="price-label">Текущая цена:</span>
+              <span class="price-value" id="currentPrice">Загрузка...</span>
+              <span class="price-change" id="priceChange">0.00%</span>
+              <span class="update-time" id="updateTime">00:00:00</span>
+            </div>
+          </section>
+
+          <!-- Быстрые сигналы -->
+          <section class="quick-signals">
+            <div class="section-header">
+              <h3><i class="fas fa-bolt"></i> Быстрые сигналы</h3>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-card buy">
+                <div class="signal-icon"><i class="fas fa-arrow-up"></i></div>
+                <div class="signal-content">
+                  <div class="signal-title">Покупать</div>
+                  <div class="signal-count" id="buyCount">0 сигналов</div>
+                  <div class="signal-confidence">0% уверенность</div>
+                </div>
+              </div>
+              <div class="signal-card sell">
+                <div class="signal-icon"><i class="fas fa-arrow-down"></i></div>
+                <div class="signal-content">
+                  <div class="signal-title">Продавать</div>
+                  <div class="signal-count" id="sellCount">0 сигналов</div>
+                  <div class="signal-confidence">0% уверенность</div>
+                </div>
+              </div>
+              <div class="signal-card neutral">
+                <div class="signal-icon"><i class="fas fa-pause"></i></div>
+                <div class="signal-content">
+                  <div class="signal-title">Ждать</div>
+                  <div class="signal-count" id="neutralCount">0 сигналов</div>
+                  <div class="signal-confidence">0% уверенность</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- История сигналов -->
+          <section class="signals-history-section">
+            <div class="section-header">
+              <h3><i class="fas fa-history"></i> История сигналов</h3>
+            </div>
+            <div class="signals-history" id="signalsHistory">
+              <p class="loading-message">Загрузка данных...</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Правая колонка: Подробная информация об индикаторах -->
+        <div class="right-column">
+          <!-- Навигация по индикаторам -->
+          <div class="indicators-tabs">
+            <button class="tab-btn active" data-tab="must-know">
+              🥇 Троица
+            </button>
+            <button class="tab-btn" data-tab="classic">🥈 Классика</button>
+            <button class="tab-btn" data-tab="legends">🥉 Легенды</button>
+            <button class="tab-btn" data-tab="honorable">🏅 Уважаемые</button>
+            <button class="tab-btn" data-tab="summary">📊 Сводка</button>
+          </div>
+
+          <!-- Контент вкладок -->
+          <div class="tabs-content">
+            <!-- Вкладка 1: Абсолютная Троица -->
+            <div class="tab-pane active" id="must-know">
+              <h3 class="tab-title">
+                <i class="fas fa-crown"></i> Абсолютная Троица (Must-Know)
+              </h3>
+              <p class="tab-description">
+                Эти индикаторы обязан знать каждый трейдер
+              </p>
+              <!-- Индикаторы будут добавляться динамически -->
+            </div>
+
+            <!-- Вкладка 2: Фундаментальная Классика -->
+            <div class="tab-pane" id="classic">
+              <h3 class="tab-title">
+                <i class="fas fa-landmark"></i> Фундаментальная Классика
+              </h3>
+              <p class="tab-description">Скелет анализа наравне с троицей</p>
+              <!-- Индикаторы будут добавляться динамически -->
+            </div>
+
+            <!-- Вкладка 3: Специализированные Легенды -->
+            <div class="tab-pane" id="legends">
+              <h3 class="tab-title">
+                <i class="fas fa-fire"></i> Специализированные Легенды
+              </h3>
+              <p class="tab-description">
+                Вершина мастерства в своей категории
+              </p>
+              <!-- Индикаторы будут добавляться динамически -->
+            </div>
+
+            <!-- Вкладка 4: Уважаемые упоминания -->
+            <div class="tab-pane" id="honorable">
+              <h3 class="tab-title">
+                <i class="fas fa-award"></i> Уважаемые упоминания
+              </h3>
+              <p class="tab-description">
+                Мощные инструменты для специфических условий
+              </p>
+              <!-- Индикаторы будут добавляться динамически -->
+            </div>
+
+            <!-- Вкладка 5: Сводный анализ -->
+            <div class="tab-pane" id="summary">
+              <h3 class="tab-title">
+                <i class="fas fa-chart-pie"></i> Сводный анализ
+              </h3>
+              <p class="tab-description">
+                Общая картина на основе всех индикаторов
+              </p>
+
+              <div class="summary-container">
+                <!-- Общий консенсус -->
+                <div class="consensus-card">
+                  <div class="consensus-header">
+                    <h4>
+                      <i class="fas fa-balance-scale"></i> Общий консенсус
+                    </h4>
+                    <div class="consensus-score" id="consensusScore">
+                      НЕЙТРАЛЬНЫЙ
+                    </div>
+                  </div>
+                  <div class="consensus-details">
+                    <div class="detail-row">
+                      <span>Индикаторов "Покупать":</span>
+                      <span class="value" id="buyIndicatorsCount">0</span>
+                    </div>
+                    <div class="detail-row">
+                      <span>Индикаторов "Продавать":</span>
+                      <span class="value" id="sellIndicatorsCount">0</span>
+                    </div>
+                    <div class="detail-row">
+                      <span>Индикаторов "Ждать":</span>
+                      <span class="value" id="neutralIndicatorsCount">0</span>
+                    </div>
+                    <div class="detail-row">
+                      <span>Средняя уверенность:</span>
+                      <span class="value" id="avgConfidence">0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Распределение сигналов -->
+                <div class="signals-distribution">
+                  <h4>
+                    <i class="fas fa-chart-bar"></i> Распределение сигналов
+                  </h4>
+                  <div class="distribution-chart" id="distributionChart">
+                    <!-- Будет заполняться динамически -->
+                  </div>
+                </div>
+
+                <!-- Ключевые уровни -->
+                <div class="key-levels">
+                  <h4><i class="fas fa-bullseye"></i> Ключевые уровни</h4>
+                  <div class="levels-list" id="keyLevelsList">
+                    <!-- Будет заполняться динамически -->
+                  </div>
+                </div>
+
+                <!-- Итоговая рекомендация -->
+                <div class="recommendation-card">
+                  <h4>
+                    <i class="fas fa-lightbulb"></i> Итоговая рекомендация
+                  </h4>
+                  <div
+                    class="recommendation-content"
+                    id="recommendationContent"
+                  >
+                    <p>Загрузка анализа...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Футер -->
+      <footer class="app-footer">
+        <div class="footer-content">
+          <p>
+            <i class="fas fa-info-circle"></i> Система анализа Форекс | Реальные
+            данные с API | Обновляется каждые 30 секунд
+          </p>
+          <p class="disclaimer">
+            Для образовательных целей. Торговля на финансовых рынках связана с
+            риском.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Подключаем скрипты -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

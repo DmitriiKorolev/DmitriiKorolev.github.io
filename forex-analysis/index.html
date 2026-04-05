@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Анализ Форекс: Все индикаторы</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="header-content">
+          <h1>
+            <i class="fas fa-chart-line"></i> Анализ Форекс: Все индикаторы
+          </h1>
+          <p class="subtitle">Простой и понятный анализ для начинающих</p>
+        </div>
+        <div class="market-info">
+          <div class="currency-selector">
+            <select id="currencySelect">
+              <option value="EURUSD">EUR/USD</option>
+              <option value="GBPUSD">GBP/USD</option>
+              <option value="USDJPY">USD/JPY</option>
+            </select>
+          </div>
+          <div class="timeframe-selector">
+            <button class="timeframe-btn active" data-tf="15">15M</button>
+            <button class="timeframe-btn" data-tf="60">1H</button>
+            <button class="timeframe-btn" data-tf="240">4H</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-content">
+        <div class="left-column">
+          <section class="chart-section">
+            <div class="section-header">
+              <h2><i class="fas fa-chart-bar"></i> Основные индикаторы</h2>
+              <div class="chart-controls">
+                <button class="control-btn active" id="showMA">
+                  <i class="fas fa-chart-area"></i> MA
+                </button>
+                <button class="control-btn" id="showRSI">
+                  <i class="fas fa-wave-square"></i> RSI
+                </button>
+                <button class="control-btn" id="showMACD">
+                  <i class="fas fa-chart-bar"></i> MACD
+                </button>
+                <button class="control-btn" id="showBB">
+                  <i class="fas fa-arrows-alt-h"></i> BB
+                </button>
+              </div>
+            </div>
+
+            <div class="price-display">
+              <div class="current-price">
+                <span class="price-label">EUR/USD:</span>
+                <span class="price-value" id="currentPrice">1.09580</span>
+                <span class="price-change positive" id="priceChange"
+                  >+0.24%</span
+                >
+              </div>
+              <div class="price-time">
+                <span id="updateTime">15:45:23</span>
+              </div>
+            </div>
+
+            <div class="indicator-display">
+              <div id="maDisplay" class="indicator-view active">
+                <h3>Скользящие Средние (MA)</h3>
+                <p>
+                  <strong>Сигнал:</strong>
+                  <span class="signal buy">ПОКУПАТЬ</span>
+                </p>
+                <p>MA(20): 1.09510 | MA(50): 1.09480 | MA(200): 1.09350</p>
+                <p>Цена выше всех MA → Бычий тренд</p>
+              </div>
+              <div id="rsiDisplay" class="indicator-view">
+                <h3>RSI (Индекс Относительной Силы)</h3>
+                <p>
+                  <strong>Сигнал:</strong>
+                  <span class="signal neutral">НЕЙТРАЛЬНО</span>
+                </p>
+                <p>RSI(14): 54.2 (Нейтральная зона)</p>
+                <p>Направление: Растёт ↗</p>
+              </div>
+              <div id="macdDisplay" class="indicator-view">
+                <h3>MACD</h3>
+                <p>
+                  <strong>Сигнал:</strong>
+                  <span class="signal buy">ПОКУПАТЬ</span>
+                </p>
+                <p>MACD линия: 0.0012 | Сигнальная: 0.0008</p>
+                <p>Гистограмма положительная → Бычий импульс</p>
+              </div>
+              <div id="bbDisplay" class="indicator-view">
+                <h3>Полосы Боллинджера</h3>
+                <p>
+                  <strong>Сигнал:</strong>
+                  <span class="signal sell">ПРОДАВАТЬ</span>
+                </p>
+                <p>Цена: 1.09580 | Верхняя полоса: 1.09680</p>
+                <p>Цена у верхней полосы → Возможен отскок вниз</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="quick-signals">
+            <h3><i class="fas fa-bolt"></i> Общий сигнал</h3>
+            <div class="signal-summary buy">
+              <div class="signal-icon"><i class="fas fa-arrow-up"></i></div>
+              <div class="signal-content">
+                <div class="signal-title">ПРЕОБЛАДАЕТ: ПОКУПАТЬ</div>
+                <div class="signal-confidence">65% уверенность</div>
+                <div class="signal-recommendation">
+                  Рекомендуется покупать на откатах к 1.09450
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="right-column">
+          <div class="indicators-tabs">
+            <button class="tab-btn active" data-tab="indicators">
+              📈 Индикаторы
+            </button>
+            <button class="tab-btn" data-tab="summary">📊 Сводка</button>
+            <button class="tab-btn" data-tab="help">❓ Помощь</button>
+          </div>
+
+          <div class="tabs-content">
+            <div class="tab-pane active" id="indicators">
+              <h3>Как работают индикаторы:</h3>
+              <div class="indicator-explain">
+                <h4>
+                  <i class="fas fa-chart-area"></i> MA (Скользящие Средние)
+                </h4>
+                <p>
+                  Показывают среднюю цену за период. Если цена выше MA - тренд
+                  бычий.
+                </p>
+
+                <h4><i class="fas fa-wave-square"></i> RSI</h4>
+                <p>
+                  Показывает перекупленность (>70) или перепроданность (<30).
+                </p>
+
+                <h4><i class="fas fa-chart-bar"></i> MACD</h4>
+                <p>Сочетает тренд и импульс. Сигнал при пересечении линий.</p>
+
+                <h4><i class="fas fa-arrows-alt-h"></i> Полосы Боллинджера</h4>
+                <p>
+                  Показывают волатильность. Цена у границ - возможен разворот.
+                </p>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="summary">
+              <h3>Сводный анализ</h3>
+              <div class="summary-stats">
+                <div class="stat-item">
+                  <span>Сигналов "Покупать":</span>
+                  <span class="stat-value">2</span>
+                </div>
+                <div class="stat-item">
+                  <span>Сигналов "Продавать":</span>
+                  <span class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                  <span>Сигналов "Ждать":</span>
+                  <span class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                  <span>Общий сигнал:</span>
+                  <span class="stat-value buy">ПОКУПАТЬ</span>
+                </div>
+              </div>
+
+              <div class="recommendation">
+                <h4><i class="fas fa-lightbulb"></i> Рекомендация:</h4>
+                <p>
+                  Открывать позиции на покупку при откатах к 1.09450-1.09500.
+                </p>
+                <p>Стоп-лосс: 1.09300 | Цель: 1.09800</p>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="help">
+              <h3>Помощь по использованию</h3>
+              <div class="help-content">
+                <p>
+                  <strong>1. Выберите валютную пару</strong> - измените в
+                  выпадающем списке
+                </p>
+                <p><strong>2. Выберите таймфрейм</strong> - 15M, 1H или 4H</p>
+                <p>
+                  <strong>3. Нажмите на индикатор</strong> - чтобы посмотреть
+                  его сигнал
+                </p>
+                <p>
+                  <strong>4. Смотрите сводку</strong> - общая рекомендация на
+                  вкладке "Сводка"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        <p>Для образовательных целей. Анализ упрощён для понимания.</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

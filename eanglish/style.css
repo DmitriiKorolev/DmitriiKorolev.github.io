@@ -1,0 +1,575 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #fff;
+  line-height: 1.4; /* ← Уменьшили междустрочный интервал */
+  min-height: 100vh;
+  max-height: 100vh; /* ← Фиксируем высоту */
+  overflow: hidden; /* ← Отключаем скролл */
+
+  /* ВАШЕ ФОТО НА ФОНЕ */
+  background-color: #000000;
+  background-image: url("../eanglish/IMAGES/jon-tyson-i6qBkRqlhxg-unsplash.jpg"),
+    linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* ← Центрируем по вертикали */
+  padding: 10px;
+}
+
+/* КОНТЕЙНЕР */
+.instagram-container {
+  width: 100%;
+  max-width: 900px; /* ← Меньше максимальная ширина */
+  max-height: 90vh; /* ← Ограничиваем высоту */
+  margin: 0 auto;
+  overflow-y: auto; /* ← Разрешаем скролл только внутри контейнера */
+  padding: 5px;
+}
+
+/* ШАПКА - СИЛЬНО УМЕНЬШЕНА */
+.instagram-header {
+  background: linear-gradient(
+    45deg,
+    #000000 0%,
+    #000000 25%,
+    #ffffff 25%,
+    #ffffff 50%,
+    #000000 50%,
+    #000000 75%,
+    #ffffff 75%,
+    #ffffff 100%
+  );
+  background-size: 10px 10px; /* ← ОЧЕНЬ МАЛЕНЬКИЕ КЛЕТКИ */
+  border-radius: 8px; /* ← Меньше скругление */
+  padding: 12px 15px; /* ← МЕНЬШЕ отступы */
+  margin-bottom: 10px; /* ← МЕНЬШЕ отступ снизу */
+  border: 1px solid #000000; /* ← ТОНЬШЕ рамка */
+  box-shadow: 0 0 0 1px #ffffff, 0 3px 10px rgba(0, 0, 0, 0.5),
+    inset 0 0 10px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.instagram-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 1);
+  border-radius: 7px;
+  z-index: 0;
+}
+
+.instagram-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+      90deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 47%,
+      #ffffff 47%,
+      #ffffff 53%,
+      transparent 53%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 47%,
+      #ffffff 47%,
+      #ffffff 53%,
+      transparent 53%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    );
+  border-radius: 7px;
+  opacity: 0.6; /* ← Меньше прозрачность */
+  z-index: 1;
+}
+
+/* ЗАГОЛОВОК - СИЛЬНО УМЕНЬШЕН */
+.channel-title {
+  font-size: 1.4rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ */
+  font-weight: 800;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  padding: 3px 0;
+
+  color: #ffffff;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+    1px 1px 0 #000, 0 0 5px #fff, 0 0 10px #fff;
+  z-index: 2;
+}
+
+.subtitle {
+  font-size: 0.8rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ */
+  color: #ffffff;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  position: relative;
+  z-index: 2;
+  text-shadow: -0.5px -0.5px 0 #000, 0.5px -0.5px 0 #000, -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+}
+
+/* ЛЕНТА - МИНИМАЛЬНЫЕ РАССТОЯНИЯ */
+.instagram-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* ← ОЧЕНЬ МАЛЕНЬКИЕ РАССТОЯНИЯ */
+}
+
+/* КАРТОЧКА - СИЛЬНО УМЕНЬШЕНА */
+.post-card {
+  background: linear-gradient(
+    45deg,
+    #000000 0%,
+    #000000 25%,
+    #ffffff 25%,
+    #ffffff 50%,
+    #000000 50%,
+    #000000 75%,
+    #ffffff 75%,
+    #ffffff 100%
+  );
+  background-size: 10px 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #000000;
+  box-shadow: 0 0 0 1px #ffffff, 0 3px 10px rgba(0, 0, 0, 0.5),
+    inset 0 0 10px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.post-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+      90deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 47%,
+      #ffffff 47%,
+      #ffffff 53%,
+      transparent 53%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 47%,
+      #ffffff 47%,
+      #ffffff 53%,
+      transparent 53%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    );
+  border-radius: 7px;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* ЗАГОЛОВОК КАРТОЧКИ - ОЧЕНЬ МАЛЕНЬКИЙ */
+.post-category {
+  font-size: 0.9rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ */
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+  padding: 8px 10px 6px; /* ← МИНИМАЛЬНЫЕ ОТСТУПЫ */
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 1);
+
+  text-shadow: -0.5px -0.5px 0 #000, 0.5px -0.5px 0 #000, -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000, 0 0 4px #fff, 0 0 8px #fff;
+}
+
+/* КОНТЕНТ КАРТОЧКИ - МИНИМАЛЬНЫЕ ОТСТУПЫ */
+.post-content {
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.word-item {
+  padding: 6px 8px; /* ← ОЧЕНЬ МАЛЕНЬКИЕ ОТСТУПЫ */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.word-item:last-child {
+  border-bottom: none;
+}
+
+.word-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.english-word {
+  font-size: 0.9rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ */
+  font-weight: 600;
+  color: #ffffff;
+  flex: 1;
+  text-shadow: -0.5px -0.5px 0 #000, 0.5px -0.5px 0 #000, -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+}
+
+.russian-translation {
+  font-size: 0.85rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ */
+  color: #ffffff;
+  text-align: right;
+  flex: 1;
+  padding-left: 10px;
+  text-shadow: -0.5px -0.5px 0 #000, 0.5px -0.5px 0 #000, -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+}
+
+.word-note {
+  font-size: 0.7rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ */
+  color: #ff9d9d;
+  background: rgba(255, 50, 50, 0.3);
+  padding: 2px 6px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-top: 4px;
+  border: 1px solid rgba(255, 100, 100, 0.3);
+  text-shadow: -0.3px -0.3px 0 #000, 0.3px -0.3px 0 #000, -0.3px 0.3px 0 #000,
+    0.3px 0.3px 0 #000;
+}
+
+/* ФУТЕР - МИНИМАЛЬНЫЕ РАЗМЕРЫ */
+.instagram-footer {
+  margin-top: 10px; /* ← МАЛЕНЬКИЙ ОТСТУП */
+  position: relative;
+  z-index: 1000;
+}
+
+.static-flag {
+  background: linear-gradient(
+    45deg,
+    #000000 0%,
+    #000000 25%,
+    #ffffff 25%,
+    #ffffff 50%,
+    #000000 50%,
+    #000000 75%,
+    #ffffff 75%,
+    #ffffff 100%
+  );
+  background-size: 10px 10px;
+  background-color: rgba(0, 0, 0, 0.6);
+
+  border-radius: 8px;
+  border: 1px solid #000000;
+  padding: 8px 12px; /* ← ОЧЕНЬ МАЛЕНЬКИЕ ОТСТУПЫ */
+  text-align: center;
+  font-size: 0.9rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ ШРИФТ */
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  box-shadow: 0 0 0 1px #ffffff, 0 3px 10px rgba(0, 0, 0, 0.5),
+    inset 0 0 10px rgba(0, 0, 0, 0.4);
+
+  text-shadow: -0.5px -0.5px 0 #000, 0.5px -0.5px 0 #000, -0.5px 1px 0 #000,
+    0.5px 0.5px 0 #000, 0 0 5px #fff, 0 0 10px #fff;
+  overflow: hidden;
+
+  z-index: 1001;
+  position: relative;
+}
+
+/* Темный слой ПОД британским флагом */
+.static-flag::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 1);
+  border-radius: 7px;
+  z-index: 1;
+}
+
+/* Британский флаг поверх темного слоя */
+.static-flag::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+      90deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 47%,
+      #ffffff 47%,
+      #ffffff 53%,
+      transparent 53%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 47%,
+      #ffffff 47%,
+      #ffffff 53%,
+      transparent 53%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 48%,
+      #c8102e 48%,
+      #c8102e 52%,
+      transparent 52%
+    );
+  border-radius: 7px;
+  opacity: 0.5;
+  z-index: 2;
+}
+
+/* Текст должен быть САМЫМ ВЕРХНИМ */
+.static-flag span {
+  position: relative;
+  z-index: 3;
+  display: block;
+}
+
+/* СТИЛИ ДЛЯ СТРАНИЦЫ ПРЕДЛОЖЕНИЙ */
+
+/* Строка с предложением */
+.sentence-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* ← ОЧЕНЬ МАЛЕНЬКОЕ РАССТОЯНИЕ */
+}
+
+.english-sentence {
+  font-size: 0.85rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ */
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.3;
+  padding: 3px 0;
+  text-shadow: -0.5px -0.5px 0 #000, 0.5px -0.5px 0 #000, -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+}
+
+.russian-sentence {
+  font-size: 0.8rem; /* ← ОЧЕНЬ МАЛЕНЬКИЙ */
+  color: #cccccc;
+  line-height: 1.3;
+  padding: 3px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  padding-top: 4px;
+  text-shadow: -0.3px -0.3px 0 #000, 0.3px -0.3px 0 #000, -0.3px 0.3px 0 #000,
+    0.3px 0.3px 0 #000;
+}
+
+/* Навигационные кнопки */
+.navigation-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* ← МАЛЕНЬКОЕ РАССТОЯНИЕ */
+  width: 100%;
+}
+
+.nav-button {
+  background: linear-gradient(
+    45deg,
+    #000000 0%,
+    #000000 25%,
+    #ffffff 25%,
+    #ffffff 50%,
+    #000000 50%,
+    #000000 75%,
+    #ffffff 75%,
+    #ffffff 100%
+  );
+  background-size: 10px 10px;
+  background-color: rgba(0, 0, 0, 0.6);
+
+  border-radius: 8px;
+  border: 1px solid #000000;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  position: relative;
+  box-shadow: 0 0 0 1px #ffffff, 0 3px 10px rgba(0, 0, 0, 0.5),
+    inset 0 0 10px rgba(0, 0, 0, 0.4);
+
+  text-shadow: -0.5px -0.5px 0 #000, 0.5px -0.5px 0 #000, -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000, 0 0 5px #fff, 0 0 10px #fff;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 2;
+  position: relative;
+}
+
+.nav-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 7px;
+  z-index: 1;
+}
+
+.nav-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px #ffffff, 0 5px 15px rgba(0, 0, 0, 0.6),
+    inset 0 0 15px rgba(0, 0, 0, 0.5);
+  color: #ffd700;
+}
+
+/* Иконка для кнопки назад */
+.nav-button[href="index.html"]::after {
+  content: "←";
+  margin-right: 6px;
+  display: inline-block;
+}
+
+/* ОЧЕНЬ ВАЖНО: Скролл только внутри контейнера */
+html,
+body {
+  height: 100%;
+  overflow: hidden; /* ← НЕТ СКРОЛЛА У ВСЕЙ СТРАНИЦЫ */
+}
+
+.instagram-container {
+  overflow-y: auto; /* ← СКРОЛЛ ТОЛЬКО ВНУТРИ КОНТЕЙНЕРА */
+  -webkit-overflow-scrolling: touch;
+  max-height: calc(100vh - 20px); /* ← Запас для padding body */
+}
+
+/* Убираем все отступы и уменьшаем до абсолютного минимума */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Дополнительное уменьшение если все еще не влезает */
+body.squeeze-mode .instagram-header {
+  padding: 8px 10px !important;
+  margin-bottom: 6px !important;
+}
+
+body.squeeze-mode .channel-title {
+  font-size: 1.2rem !important;
+}
+
+body.squeeze-mode .instagram-feed {
+  gap: 6px !important;
+}
+
+body.squeeze-mode .word-item {
+  padding: 4px 6px !important;
+}
+
+body.squeeze-mode .static-flag {
+  padding: 6px 10px !important;
+  font-size: 0.85rem !important;
+}

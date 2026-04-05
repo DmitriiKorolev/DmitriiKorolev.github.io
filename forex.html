@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Forex Master Pro - Профессиональные графики в реальном времени
+    </title>
+
+    <!-- Иконки и шрифты -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js для дополнительных графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Toast уведомления -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+
+    <!-- TradingView -->
+    <script
+      type="text/javascript"
+      src="https://s3.tradingview.com/tv.js"
+    ></script>
+
+    <!-- Наш CSS -->
+    <link rel="stylesheet" href="css/forex.css" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>"
+    />
+
+    <!-- PWA мета-теги -->
+    <meta name="theme-color" content="#2196F3" />
+    <meta
+      name="description"
+      content="Профессиональные графики Forex в реальном времени"
+    />
+    <meta
+      name="keywords"
+      content="forex, графики, торговля, валютные пары, биржа"
+    />
+  </head>
+  <body>
+    <!-- Уведомления -->
+    <div id="notification-center"></div>
+
+    <!-- Прелоадер -->
+    <div id="preloader">
+      <div class="loader">
+        <div class="loader-spinner"></div>
+        <p>Загрузка торговой платформы...</p>
+      </div>
+    </div>
+
+    <!-- Модальное окно настроек -->
+    <div id="settings-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-cog"></i> Настройки</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="settings-group">
+            <h4><i class="fas fa-palette"></i> Внешний вид</h4>
+            <div class="setting-item">
+              <label>Тема:</label>
+              <select id="theme-select">
+                <option value="light">Светлая</option>
+                <option value="dark">Темная</option>
+                <option value="auto">Авто</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label>Плотность свечей:</label>
+              <input
+                type="range"
+                id="candle-density"
+                min="10"
+                max="100"
+                value="50"
+              />
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h4><i class="fas fa-bell"></i> Уведомления</h4>
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="price-alerts" checked />
+                Уведомления о ценах
+              </label>
+            </div>
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="sound-effects" checked />
+                Звуковые эффекты
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Основной контейнер -->
+    <div class="container">
+      <!-- Верхняя панель -->
+      <header class="header">
+        <div class="header-left">
+          <div class="logo">
+            <i class="fas fa-chart-line logo-icon"></i>
+            <div class="logo-text">
+              <h1>Forex Master Pro</h1>
+              <p class="subtitle">Профессиональная торговая платформа</p>
+            </div>
+          </div>
+
+          <div class="market-status">
+            <div class="status-indicator active"></div>
+            <span>Рынок открыт</span>
+            <div class="server-ping">
+              <i class="fas fa-signal"></i>
+              <span id="ping-value">15мс</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-center">
+          <div class="live-clock">
+            <i class="far fa-clock"></i>
+            <div>
+              <div id="live-date" class="date">-- -- ----</div>
+              <div id="live-time" class="time">--:--:--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button id="settings-btn" class="icon-btn" title="Настройки">
+            <i class="fas fa-cog"></i>
+          </button>
+
+          <button id="fullscreen-btn" class="icon-btn" title="Полный экран">
+            <i class="fas fa-expand"></i>
+          </button>
+
+          <div class="user-menu">
+            <button id="user-btn" class="user-btn">
+              <i class="fas fa-user-circle"></i>
+              <span>Трейдер</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Основное содержимое -->
+      <main class="main-content">
+        <!-- Левая панель -->
+        <aside class="sidebar">
+          <!-- Быстрый поиск -->
+          <div class="search-section">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input
+                type="text"
+                id="search-pair"
+                placeholder="Поиск валютной пары..."
+              />
+              <button class="search-clear" id="clear-search">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+
+            <div class="filters">
+              <button class="filter-btn active" data-filter="all">Все</button>
+              <button class="filter-btn" data-filter="major">Мажоры</button>
+              <button class="filter-btn" data-filter="minor">Миноры</button>
+              <button class="filter-btn" data-filter="exotic">Экзотика</button>
+            </div>
+          </div>
+
+          <!-- Список валютных пар -->
+          <div class="pairs-section">
+            <div class="section-header">
+              <h3><i class="fas fa-list"></i> Валютные пары</h3>
+              <button
+                id="refresh-pairs"
+                class="icon-btn small"
+                title="Обновить"
+              >
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+
+            <div class="pairs-list" id="pairs-list">
+              <!-- Сгенерируется через JS -->
+            </div>
+
+            <div class="pairs-stats">
+              <div class="stat-item">
+                <span class="stat-label">Всего пар:</span>
+                <span class="stat-value" id="total-pairs">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Вверх:</span>
+                <span class="stat-value positive" id="up-pairs">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Вниз:</span>
+                <span class="stat-value negative" id="down-pairs">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Избранное -->
+          <div class="favorites-section">
+            <h3><i class="fas fa-star"></i> Избранное</h3>
+            <div class="favorites-list" id="favorites-list">
+              <!-- Избранные пары -->
+            </div>
+          </div>
+        </aside>
+
+        <!-- Центральная область с графиком -->
+        <section class="chart-main">
+          <!-- Панель управления графиком -->
+          <div class="chart-header">
+            <div class="current-pair-info">
+              <div class="pair-display">
+                <h2 id="selected-pair-name">EUR/USD</h2>
+                <div class="pair-tags">
+                  <span class="tag major">Мажор</span>
+                  <span class="tag trending">Тренд</span>
+                </div>
+              </div>
+
+              <div class="price-display">
+                <div class="current-price">
+                  <span class="price" id="current-price">1.08540</span>
+                  <div class="price-change">
+                    <span class="change-amount positive" id="change-amount"
+                      >+0.0021</span
+                    >
+                    <span class="change-percent positive" id="change-percent"
+                      >(+0.19%)</span
+                    >
+                  </div>
+                </div>
+                <div class="price-stats">
+                  <div class="stat">
+                    <span class="label">Мин:</span>
+                    <span class="value" id="price-low">1.08210</span>
+                  </div>
+                  <div class="stat">
+                    <span class="label">Макс:</span>
+                    <span class="value" id="price-high">1.08720</span>
+                  </div>
+                  <div class="stat">
+                    <span class="label">Объем:</span>
+                    <span class="value" id="volume">1.2M</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-controls">
+              <!-- Таймфреймы -->
+              <div class="control-group">
+                <label><i class="far fa-clock"></i> Таймфрейм:</label>
+                <div class="timeframe-buttons">
+                  <button class="timeframe-btn active" data-tf="1">1M</button>
+                  <button class="timeframe-btn" data-tf="5">5M</button>
+                  <button class="timeframe-btn" data-tf="15">15M</button>
+                  <button class="timeframe-btn" data-tf="30">30M</button>
+                  <button class="timeframe-btn" data-tf="60">1H</button>
+                  <button class="timeframe-btn" data-tf="240">4H</button>
+                  <button class="timeframe-btn" data-tf="D">Д</button>
+                  <button class="timeframe-btn" data-tf="W">Н</button>
+                  <button class="timeframe-btn" data-tf="M">М</button>
+                </div>
+              </div>
+
+              <!-- Тип графика -->
+              <div class="control-group">
+                <label><i class="fas fa-chart-bar"></i> Тип:</label>
+                <div class="chart-type-buttons">
+                  <button class="type-btn active" data-type="candles">
+                    <i class="fas fa-chart-candlestick"></i> Свечи
+                  </button>
+                  <button class="type-btn" data-type="line">
+                    <i class="fas fa-chart-line"></i> Линия
+                  </button>
+                  <button class="type-btn" data-type="area">
+                    <i class="fas fa-chart-area"></i> Область
+                  </button>
+                  <button class="type-btn" data-type="bars">
+                    <i class="fas fa-chart-bar"></i> Бары
+                  </button>
+                  <button class="type-btn" data-type="hollow">
+                    <i class="fas fa-square"></i> Холлоу
+                  </button>
+                </div>
+              </div>
+
+              <!-- Индикаторы -->
+              <div class="control-group">
+                <label><i class="fas fa-ruler-combined"></i> Индикаторы:</label>
+                <div class="indicators-dropdown">
+                  <button class="dropdown-btn">
+                    <i class="fas fa-plus-circle"></i> Добавить индикатор
+                  </button>
+                  <div class="dropdown-content">
+                    <a href="#" data-indicator="sma">
+                      <i class="fas fa-wave-square"></i> SMA (Простая
+                      скользящая)
+                    </a>
+                    <a href="#" data-indicator="ema">
+                      <i class="fas fa-chart-line"></i> EMA (Экспоненциальная)
+                    </a>
+                    <a href="#" data-indicator="macd">
+                      <i class="fas fa-chart-bar"></i> MACD
+                    </a>
+                    <a href="#" data-indicator="rsi">
+                      <i class="fas fa-arrows-alt-v"></i> RSI
+                    </a>
+                    <a href="#" data-indicator="bollinger">
+                      <i class="fas fa-expand-alt"></i> Боллинджер
+                    </a>
+                    <a href="#" data-indicator="stochastic">
+                      <i class="fas fa-percentage"></i> Стохастик
+                    </a>
+                    <a href="#" data-indicator="parabolic">
+                      <i class="fas fa-dot-circle"></i> Параболик SAR
+                    </a>
+                  </div>
+                </div>
+                <div class="active-indicators" id="active-indicators">
+                  <div class="no-indicators">Нет активных индикаторов</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Основной график -->
+          <div class="chart-container">
+            <div id="tradingview_chart" class="tradingview-chart"></div>
+
+            <!-- Оверлей загрузки -->
+            <div id="chart-loading" class="chart-overlay">
+              <div class="loading-content">
+                <div class="spinner"></div>
+                <h3>Загрузка графика...</h3>
+                <p>Подключение к TradingView</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Нижняя панель инструментов -->
+          <div class="chart-footer">
+            <!-- Сигналы -->
+            <div class="signals-panel">
+              <h4><i class="fas fa-bullhorn"></i> Торговые сигналы</h4>
+              <div class="signals-list" id="signals-list">
+                <div class="signal buy">
+                  <span class="pair">EUR/USD</span>
+                  <span class="signal-type">BUY</span>
+                  <span class="strength">Сильный</span>
+                </div>
+                <div class="signal sell">
+                  <span class="pair">GBP/USD</span>
+                  <span class="signal-type">SELL</span>
+                  <span class="strength">Средний</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="quick-actions">
+              <button class="action-btn buy" id="quick-buy">
+                <i class="fas fa-arrow-up"></i>
+                Быстрая покупка
+              </button>
+              <button class="action-btn sell" id="quick-sell">
+                <i class="fas fa-arrow-down"></i>
+                Быстрая продажа
+              </button>
+              <button class="action-btn secondary" id="set-alert">
+                <i class="far fa-bell"></i>
+                Установить алерт
+              </button>
+              <button class="action-btn secondary" id="take-screenshot">
+                <i class="fas fa-camera"></i>
+                Скриншот
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Нижняя панель -->
+      <footer class="footer">
+        <div class="footer-left">
+          <div class="market-overview">
+            <span class="label">Индекс доллара:</span>
+            <span class="value">104.25</span>
+            <span class="change negative">-0.15%</span>
+          </div>
+          <div class="market-overview">
+            <span class="label">ВИКС:</span>
+            <span class="value">15.2</span>
+            <span class="change positive">+0.3%</span>
+          </div>
+        </div>
+
+        <div class="footer-center">
+          <div class="ticker-tape" id="ticker-tape">
+            <!-- Бегущая строка -->
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <div class="system-info">
+            <span class="label">Обновление:</span>
+            <span id="last-update">--:--:--</span>
+            <span class="label">Версия:</span>
+            <span>2.1.0</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Audio для звуковых эффектов -->
+    <audio id="sound-up" preload="auto">
+      <source
+        src="https://assets.mixkit.co/sfx/preview/mixkit-bubble-pop-up-alert-notification-2357.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+    <audio id="sound-down" preload="auto">
+      <source
+        src="https://assets.mixkit.co/sfx/preview/mixkit-bubble-pop-down-alert-notification-2356.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+    <audio id="sound-alert" preload="auto">
+      <source
+        src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- Наш JavaScript -->
+    <script src="js/forex.js"></script>
+
+    <!-- Inline инициализация -->
+    <script>
+      // Минимальная инициализация для быстрого старта
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("🚀 Forex Master Pro загружается...");
+
+        // Быстрая загрузка основных элементов
+        setTimeout(() => {
+          const preloader = document.getElementById("preloader");
+          if (preloader) {
+            preloader.style.opacity = "0";
+            setTimeout(() => {
+              preloader.style.display = "none";
+            }, 500);
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

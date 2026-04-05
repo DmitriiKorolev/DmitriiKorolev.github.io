@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tekstipohjainen peli</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="container-inner">
+        <!-- Minimap -->
+        <div class="minimap-panel" id="minimapPanel">
+          <div class="minimap-header" id="minimapHeader">
+            <div class="minimap-title">🗺️ Kartta</div>
+            <div class="minimap-toggle" id="minimapToggle">▼</div>
+          </div>
+          <div class="minimap-content" id="minimapContent">
+            <div id="minimap"></div>
+          </div>
+        </div>
+
+        <img id="image" src="" alt="" />
+
+        <input id="input" type="text" placeholder="Mitä haluat tehdä" />
+
+        <button id="button">Vastaa</button>
+
+        <p id="output" class="output"></p>
+
+        <!-- Inventory panel -->
+        <div class="inventory-panel" id="inventoryPanel">
+          <div class="inventory-header" id="inventoryHeader">
+            <div class="inventory-title">📦 Reppu</div>
+            <div class="inventory-toggle" id="inventoryToggle">▼</div>
+          </div>
+          <div class="inventory-content" id="inventoryContent">
+            <div id="inventoryItems" class="inventory-items"></div>
+          </div>
+        </div>
+
+        <!-- Help button -->
+        <button id="helpButton" class="help-button">❓</button>
+
+        <!-- Reset button -->
+        <button id="resetButton" class="reset-button">🔄 Aloita alusta</button>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>6 English Words | Vocabulary</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+        background: #f1f5f9;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 400px;
+        height: 90vh;
+        max-height: 800px;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Фон с английским флагом */
+      .flag-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(
+            90deg,
+            rgba(200, 16, 46, 0.15) 0%,
+            rgba(200, 16, 46, 0.15) 40%,
+            transparent 40%,
+            transparent 60%,
+            rgba(200, 16, 46, 0.15) 60%,
+            rgba(200, 16, 46, 0.15) 100%
+          ),
+          linear-gradient(
+            0deg,
+            rgba(1, 33, 105, 0.15) 0%,
+            rgba(1, 33, 105, 0.15) 40%,
+            transparent 40%,
+            transparent 60%,
+            rgba(1, 33, 105, 0.15) 60%,
+            rgba(1, 33, 105, 0.15) 100%
+          ),
+          white;
+        background-size: 60px 60px;
+        z-index: 1;
+      }
+
+      .header {
+        position: relative;
+        z-index: 2;
+        padding: 35px 25px 25px;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.95),
+          white
+        );
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+      }
+
+      .header p {
+        color: #475569;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .content {
+        flex: 1;
+        padding: 0 25px 25px;
+        overflow-y: auto;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .word-card {
+        background: white;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .word-card:hover {
+        border-color: #3b82f6;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(59, 130, 246, 0.15);
+      }
+
+      .word-number {
+        position: absolute;
+        top: -12px;
+        left: 20px;
+        background: linear-gradient(135deg, #dc2626, #1d4ed8);
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 16px;
+        border: 3px solid white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .word-title {
+        margin-bottom: 15px;
+      }
+
+      .english-word {
+        font-size: 22px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 5px;
+      }
+
+      .translation {
+        font-size: 16px;
+        color: #dc2626;
+        font-weight: 600;
+        padding-left: 2px;
+      }
+
+      .usage-section {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 15px;
+        border-left: 4px solid #3b82f6;
+      }
+
+      .usage-title {
+        font-size: 13px;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .usage-title:before {
+        content: "📝";
+        margin-right: 8px;
+      }
+
+      .example {
+        font-size: 14.5px;
+        color: #334155;
+        line-height: 1.5;
+        margin-bottom: 8px;
+        padding-left: 5px;
+      }
+
+      .example:last-child {
+        margin-bottom: 0;
+      }
+
+      .example .word-in-example {
+        color: #1d4ed8;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: #dc2626;
+        text-underline-offset: 2px;
+      }
+
+      .footer {
+        padding: 22px 25px;
+        text-align: center;
+        border-top: 1px solid #e2e8f0;
+        background: white;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer p {
+        font-size: 17px;
+        font-weight: 700;
+        color: #1d4ed8;
+        margin-bottom: 8px;
+      }
+
+      .hashtags {
+        color: #64748b;
+        font-size: 13px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .hashtags span {
+        background: #f1f5f9;
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+
+      /* Скрываем скроллбар */
+      .content::-webkit-scrollbar {
+        width: 0;
+      }
+
+      /* Анимация появления карточек */
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .word-card {
+        animation: slideIn 0.4s ease forwards;
+      }
+
+      .word-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .word-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .word-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .word-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .word-card:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .word-card:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+
+      /* Цвета английского флага в акцентах */
+      .word-card:nth-child(odd) .word-number {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+      }
+
+      .word-card:nth-child(even) .word-number {
+        background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      }
+
+      /* Адаптивность */
+      @media (max-height: 700px) {
+        .container {
+          height: 95vh;
+          max-height: none;
+        }
+
+        .content {
+          gap: 15px;
+        }
+
+        .word-card {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="flag-background"></div>
+
+      <div class="header">
+        <h1>6 Essential English Words</h1>
+        <p>with usage examples</p>
+      </div>
+
+      <div class="content">
+        <!-- Карточка 1 -->
+        <div class="word-card">
+          <div class="word-number">1</div>
+          <div class="word-title">
+            <div class="english-word">To achieve</div>
+            <div class="translation">достигать (цели)</div>
+          </div>
+          <div class="usage-section">
+            <div class="usage-title">Usage Examples</div>
+            <div class="example">
+              She worked hard to
+              <span class="word-in-example">achieve</span> her dreams.
+            </div>
+            <div class="example">
+              The team <span class="word-in-example">achieved</span> excellent
+              results this quarter.
+            </div>
+            <div class="example">
+              "<span class="word-in-example">Achieve</span> success" is a common
+              phrase.
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="word-card">
+          <div class="word-number">2</div>
+          <div class="word-title">
+            <div class="english-word">To afford</div>
+            <div class="translation">позволить себе</div>
+          </div>
+          <div class="usage-section">
+            <div class="usage-title">Usage Examples</div>
+            <div class="example">
+              I can't <span class="word-in-example">afford</span> a new car
+              right now.
+            </div>
+            <div class="example">
+              Can you <span class="word-in-example">afford</span> to take a
+              vacation?
+            </div>
+            <div class="example">
+              We <span class="word-in-example">afford</span> priority to
+              customer satisfaction.
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="word-card">
+          <div class="word-number">3</div>
+          <div class="word-title">
+            <div class="english-word">To appear</div>
+            <div class="translation">появляться, казаться</div>
+          </div>
+          <div class="usage-section">
+            <div class="usage-title">Usage Examples</div>
+            <div class="example">
+              He will <span class="word-in-example">appear</span> in court
+              tomorrow.
+            </div>
+            <div class="example">
+              She <span class="word-in-example">appears</span> to be happy with
+              the decision.
+            </div>
+            <div class="example">
+              The sun <span class="word-in-example">appeared</span> from behind
+              the clouds.
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div class="word-card">
+          <div class="word-number">4</div>
+          <div class="word-title">
+            <div class="english-word">Actual</div>
+            <div class="translation">фактический, реальный</div>
+          </div>
+          <div class="usage-section">
+            <div class="usage-title">Usage Examples</div>
+            <div class="example">
+              The <span class="word-in-example">actual</span> cost was higher
+              than estimated.
+            </div>
+            <div class="example">
+              In <span class="word-in-example">actual</span> fact, I knew about
+              it all along.
+            </div>
+            <div class="example">
+              What were his <span class="word-in-example">actual</span> words?
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 5 -->
+        <div class="word-card">
+          <div class="word-number">5</div>
+          <div class="word-title">
+            <div class="english-word">Average</div>
+            <div class="translation">средний</div>
+          </div>
+          <div class="usage-section">
+            <div class="usage-title">Usage Examples</div>
+            <div class="example">
+              The <span class="word-in-example">average</span> temperature in
+              July is 25°C.
+            </div>
+            <div class="example">
+              She's an <span class="word-in-example">average</span> student in
+              math.
+            </div>
+            <div class="example">
+              On <span class="word-in-example">average</span>, people sleep 8
+              hours a day.
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточка 6 -->
+        <div class="word-card">
+          <div class="word-number">6</div>
+          <div class="word-title">
+            <div class="english-word">Basic</div>
+            <div class="translation">основной, базовый</div>
+          </div>
+          <div class="usage-section">
+            <div class="usage-title">Usage Examples</div>
+            <div class="example">
+              You need to know the
+              <span class="word-in-example">basic</span> rules first.
+            </div>
+            <div class="example">
+              It's a <span class="word-in-example">basic</span> human right.
+            </div>
+            <div class="example">
+              I only speak <span class="word-in-example">basic</span> French.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Follow for daily English tips</p>
+        <div class="hashtags">
+          <span>#LearnEnglish</span>
+          <span>#Vocabulary</span>
+          <span>#EnglishExamples</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
